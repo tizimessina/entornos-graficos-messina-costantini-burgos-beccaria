@@ -68,7 +68,7 @@
 
         <div>
             <label class="form-label" for="claveActual">Contraseña actual</label>
-            <input class="form-control" type="password" id="claveActual" name="claveActual" required
+            <input class="form-control" type="password" data-ojito id="claveActual" name="claveActual" required
                    <?= isset($erroresClave['claveActual']) ? 'aria-invalid="true" aria-describedby="error-clave-actual"' : '' ?>>
             <?php if (isset($erroresClave['claveActual'])): ?>
                 <p id="error-clave-actual" role="alert"><?= htmlspecialchars($erroresClave['claveActual'], ENT_QUOTES, 'UTF-8') ?></p>
@@ -77,7 +77,7 @@
 
         <div>
             <label class="form-label" for="clave">Contraseña nueva</label>
-            <input class="form-control" type="password" id="clave" name="clave" minlength="8" required
+            <input class="form-control" type="password" data-ojito id="clave" name="clave" minlength="8" required
                    aria-describedby="ayuda-clave<?= isset($erroresClave['clave']) ? ' error-clave' : '' ?>"
                    <?= isset($erroresClave['clave']) ? 'aria-invalid="true"' : '' ?>>
             <p id="ayuda-clave">Tiene que tener al menos 8 caracteres.</p>
@@ -88,7 +88,8 @@
 
         <div>
             <label class="form-label" for="clave2">Repetir contraseña nueva</label>
-            <input class="form-control" type="password" id="clave2" name="clave2" minlength="8" required
+            <input class="form-control" type="password" data-ojito id="clave2" name="clave2" minlength="8" required
+                   data-igual-a="clave"
                    <?= isset($erroresClave['clave2']) ? 'aria-invalid="true" aria-describedby="error-clave2"' : '' ?>>
             <?php if (isset($erroresClave['clave2'])): ?>
                 <p id="error-clave2" role="alert"><?= htmlspecialchars($erroresClave['clave2'], ENT_QUOTES, 'UTF-8') ?></p>

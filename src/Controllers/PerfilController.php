@@ -133,7 +133,7 @@ class PerfilController
             ->required('claveActual', 'La contraseña actual')
             ->required('clave', 'La contraseña nueva')
             ->minLength('clave', self::CLAVE_MINIMA, 'La contraseña nueva')
-            ->matches('clave2', 'clave', 'La repetición de la contraseña');
+            ->matches('clave2', 'clave', 'Las contraseñas no coinciden.');
 
         $errores = $validador->errors();
 

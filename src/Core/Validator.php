@@ -84,10 +84,10 @@ class Validator
         return $this;
     }
 
-    public function matches(string $campo, string $otroCampo, string $etiqueta): static
+    public function matches(string $campo, string $otroCampo, string $mensaje): static
     {
         if ($this->valor($campo) !== $this->valor($otroCampo)) {
-            $this->agregarError($campo, "$etiqueta no coincide.");
+            $this->agregarError($campo, $mensaje);
         }
 
         return $this;
