@@ -80,7 +80,7 @@ if ($filtros['pasajeros'] > 1) {
 
             <div>
                 <label class="form-label" for="fechaHasta">Salida hasta</label>
-                <input class="form-control" type="date" id="fechaHasta" name="fechaHasta"
+                <input class="form-control" type="date" id="fechaHasta" name="fechaHasta" data-fecha-desde="fecha"
                        value="<?= htmlspecialchars($filtros['fechaHasta'], ENT_QUOTES, 'UTF-8') ?>">
             </div>
 

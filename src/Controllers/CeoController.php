@@ -420,6 +420,15 @@ class CeoController
         $desde = trim((string) ($_GET['desde'] ?? date('Y-m-01')));
         $hasta = trim((string) ($_GET['hasta'] ?? date('Y-m-d')));
 
+        // El selector ya no deja elegir "hasta" antes que "desde", pero el
+        // pedido puede llegar armado a mano: en ese caso se invierten y se avisa.
+        $errorFechas = null;
+
+        if ($desde !== '' && $hasta !== '' && $hasta < $desde) {
+            [$desde, $hasta] = [$hasta, $desde];
+            $errorFechas = 'La fecha "hasta" no puede ser anterior a "desde": invertimos las fechas.';
+        }
+
         $tituloPagina = 'Reportes — AeroEB';
         $breadcrumbs = $this->breadcrumbs('Reportes');
         $contenidoHtml = Vista::render(dirname(__DIR__) . '/Views/ceo/reportes.php', [
@@ -428,6 +437,7 @@ class CeoController
             'periodo'        => Reporte::ventasPorPeriodo($codAerolinea, $desde, $hasta),
             'desde'          => $desde,
             'hasta'          => $hasta,
+            'errorFechas'    => $errorFechas,
         ]);
 
         $menuLateral = $this->menuLateral();

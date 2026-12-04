@@ -5,6 +5,7 @@
  * @var array $periodo
  * @var string $desde
  * @var string $hasta
+ * @var string|null $errorFechas
  */
 
 use App\Helpers\Formato;
@@ -16,6 +17,10 @@ use App\Helpers\Formato;
 <section aria-labelledby="titulo-periodo">
     <h2 id="titulo-periodo">Ventas por período</h2>
 
+    <?php if (!empty($errorFechas)): ?>
+        <p role="alert"><?= htmlspecialchars($errorFechas, ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endif; ?>
+
     <form method="get" action="/panel/reportes">
         <div>
             <label class="form-label" for="desde">Desde</label>
@@ -24,7 +29,7 @@ use App\Helpers\Formato;
 
         <div>
             <label class="form-label" for="hasta">Hasta</label>
-            <input class="form-control" type="date" id="hasta" name="hasta" value="<?= htmlspecialchars($hasta, ENT_QUOTES, 'UTF-8') ?>">
+            <input class="form-control" type="date" id="hasta" name="hasta" data-fecha-desde="desde" value="<?= htmlspecialchars($hasta, ENT_QUOTES, 'UTF-8') ?>">
         </div>
 
         <button class="btn btn-primary" type="submit">Ver período</button>
