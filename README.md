@@ -83,11 +83,10 @@ entornos-graficos-messina-costantini-burgos-beccaria/
 │   └── validaciones/              # reportes de W3C (HTML y CSS) y revisión de WCAG
 ├── public/                     # esto es lo único que queda expuesto al servidor
 │   ├── index.php               # front controller: rutas, sesión y manejo de errores
-│   ├── assets/
-│   │   ├── css/estilos.css     # sistema de diseño propio sobre Bootstrap
-│   │   ├── js/app.js           # validación en español, doble envío, ojito, tarjeta y fechas
-│   │   └── vendor/bootstrap/   # Bootstrap 5.3.3, servido desde acá y no desde un CDN
-│   └── uploads/                # imágenes que se cargan desde el panel
+│   └── assets/
+│       ├── css/estilos.css     # sistema de diseño propio sobre Bootstrap
+│       ├── js/app.js           # validación en español, doble envío, ojito, tarjeta y fechas
+│       └── vendor/bootstrap/   # Bootstrap 5.3.3, servido desde acá y no desde un CDN
 ├── src/
 │   ├── Core/                   # base de datos, sesión, login, validaciones, envío de mail
 │   ├── Models/

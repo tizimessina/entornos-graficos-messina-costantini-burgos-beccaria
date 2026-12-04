@@ -49,10 +49,12 @@ $destacada = array_key_exists('destacadaNovedad', $datos)
     <div>
         <label class="form-label" for="imagenNovedad">Imagen (opcional)</label>
         <input class="form-control" type="text" id="imagenNovedad" name="imagenNovedad" maxlength="255"
+               pattern="(\/(?!\/)[A-Za-z0-9._\-\/]+|https?:\/\/[^\s?#]+)\.(jpe?g|png|webp|gif|svg|JPE?G|PNG|WEBP|GIF|SVG)([?#]\S*)?"
+               data-mensaje="Escribí una ruta del sitio o una URL http/https que termine en .jpg, .png, .webp, .gif o .svg."
                aria-describedby="ayuda-imagen<?= isset($errores['imagenNovedad']) ? ' error-imagen' : '' ?>"
                value="<?= htmlspecialchars($valor('imagenNovedad'), ENT_QUOTES, 'UTF-8') ?>"
                <?= isset($errores['imagenNovedad']) ? 'aria-invalid="true"' : '' ?>>
-        <p id="ayuda-imagen">Ruta del archivo dentro del sitio. Por ejemplo: /uploads/novedades/verano.jpg</p>
+        <p id="ayuda-imagen">Ruta de una imagen del sitio o URL completa de una imagen publicada. Por ejemplo: /assets/img/logo-horizontal.svg o https://ejemplo.com/verano.jpg</p>
         <?php if (isset($errores['imagenNovedad'])): ?>
             <p id="error-imagen" role="alert"><?= htmlspecialchars($errores['imagenNovedad'], ENT_QUOTES, 'UTF-8') ?></p>
         <?php endif; ?>
