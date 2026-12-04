@@ -36,7 +36,7 @@ $descuento = (float) $reserva['descuentoAplicado'];
 
             <div>
                 <label class="form-label" for="codVuelo">Fecha del vuelo</label>
-                <select class="form-select" id="codVuelo" name="codVuelo" required aria-describedby="ayuda-vuelo">
+                <select class="form-select" id="codVuelo" name="codVuelo" aria-describedby="ayuda-vuelo">
                     <?php foreach ($vuelos as $vuelo): ?>
                         <?php
                         $cod = (int) $vuelo['codVuelo'];

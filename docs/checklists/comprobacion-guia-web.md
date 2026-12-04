@@ -51,7 +51,7 @@ Los reportes de las validaciones están en [`../validaciones/`](../validaciones/
 
 | Contenido | Cumple | Observaciones |
 |---|---|---|
-| ¿El HTML fue validado en w3c.org? | Sí | 68 páginas, 0 errores y 0 advertencias, con el validador Nu del W3C (22 públicas leídas desde producción y 46 con sesión) |
+| ¿El HTML fue validado en w3c.org? | Sí | 74 páginas, 0 errores y 0 advertencias, con el validador Nu del W3C (23 públicas y 51 con sesión; revalidadas el 04/12/2026) |
 | ¿Las hojas de estilo fueron aprobadas en w3c.org? | Sí | `estilos.css` publicado: válido, 0 errores. Las 23 advertencias son la nota del validador sobre variables CSS |
 | ¿Comprobó la consistencia de los enlaces con el verificador del W3C? | Pendiente | Se recorrieron los 34 enlaces internos en producción y ninguno está roto. Falta pasar el Link Checker del W3C, que tiene una verificación anti-robots y se usa desde el navegador |
 

@@ -7,7 +7,7 @@ pantalla para el informe se sacan de las páginas de cada servicio.
 
 | Test | Alcance | Resultado |
 |---|---|---|
-| HTML — W3C Nu Html Checker | 68 páginas | **0 errores, 0 advertencias** |
+| HTML — W3C Nu Html Checker | 74 páginas | **0 errores, 0 advertencias** |
 | CSS — W3C CSS Validator | `estilos.css` | **Válido: 0 errores** (23 notas sobre variables CSS) |
 | Accesibilidad — TAW (WCAG 2.1 AA) | 6 páginas | **0 problemas automáticos** |
 | Rendimiento, accesibilidad, buenas prácticas y SEO — Lighthouse | Portada, celular y escritorio | **99 / 100 / 100 / 100** en los dos |
@@ -15,19 +15,32 @@ pantalla para el informe se sacan de las páginas de cada servicio.
 
 ## HTML — W3C Nu Html Checker
 
-**68 páginas, 0 errores y 0 advertencias.**
+**74 páginas, 0 errores y 0 advertencias.**
 
-- [`html-w3c/publicas/`](html-w3c/publicas/): las **22 páginas públicas**, validadas leyendo
+- [`html-w3c/publicas/`](html-w3c/publicas/): las **23 páginas públicas**, validadas leyendo
   directamente la URL de producción (portada, vuelos con resultados y sin resultados,
   detalle de vuelo, aerolíneas, novedades, contacto, mapa del sitio, buscador, login,
-  registro, recuperar contraseña, institucional, ayuda y la página 404).
-- [`html-w3c/con-sesion/`](html-w3c/con-sesion/): las **46 páginas que necesitan sesión o un
+  registro, recuperar contraseña, institucional, ayuda y la página 404) y la de elegir una
+  contraseña nueva, que necesita un enlace de recuperación válido.
+- [`html-w3c/con-sesion/`](html-w3c/con-sesion/): las **51 páginas que necesitan sesión o un
   estado particular**, en todas sus variantes: el circuito completo de reserva y pago
   (incluido el pago con errores), mis reservas con y sin filtro, mis compras, los paneles
   del CEO y del administrador con todos sus formularios, los formularios con errores, el
   bloqueo por intentos fallidos y las páginas de error 400 y 403. Como en producción no se
   inicia sesión con las cuentas de prueba, se renderizaron en local con el mismo código y
   se validó el HTML resultante.
+
+**Revalidación del 04/12/2026 (correcciones pedidas en la entrega).** Después de los
+cambios (desplegable de promociones, modificar reserva, formato de la tarjeta, ojito en
+contraseñas y código de seguridad, límite de las fechas "hasta" y aviso de contraseñas
+distintas) se volvieron a validar, con `vnu.jar` 26.11.28 sobre el HTML renderizado en
+local, las 28 páginas cuyo marcado cambió, y se sumaron 6 nuevas: modificar reserva (con y
+sin error), reservar un vuelo sin promoción, los reportes del administrador y del CEO con
+las fechas invertidas y elegir contraseña nueva. Siguen en **0 errores y 0 advertencias**.
+El validador marcó un error en la primera versión de modificar reserva (un `select`
+`required` sin opción vacía) y se corrigió antes de cerrar los reportes. Los botones del
+ojito y el aviso de contraseñas distintas los agrega el JavaScript después de cargar la
+página, así que el HTML que se valida es el mismo que ve quien navega sin JavaScript.
 
 **Cómo se hizo.** El servicio en línea del W3C limita los pedidos automáticos, así que se usó
 el mismo validador en su versión descargable, que publica el W3C:
