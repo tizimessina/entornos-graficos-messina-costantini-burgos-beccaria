@@ -1,7 +1,7 @@
 <?php
 /**
  * @var array $vuelo
- * @var array|null $promocion
+ * @var array $promociones
  */
 $ruta = $vuelo['origenVuelo'] . ' → ' . $vuelo['destinoVuelo'];
 $disponibles = (int) $vuelo['asientosDisponibles'];
@@ -106,30 +106,48 @@ $urlReservar = '/vuelos/' . (int) $vuelo['codVuelo'] . '/reservar'
                 </p>
                 <a class="btn btn-outline-secondary w-100" href="/vuelos">Buscar otro vuelo</a>
             <?php elseif (\App\Core\Auth::check()): ?>
-                <?php if ($promocion !== null): ?>
-                    <p class="ae-nota">
-                        <strong>Promoción vigente de <?= htmlspecialchars($vuelo['nombreAerolinea'], ENT_QUOTES, 'UTF-8') ?>:</strong>
-                        <?= htmlspecialchars($promocion['descripcionPromocion'], ENT_QUOTES, 'UTF-8') ?>.
-                        Ingresá el código <strong><?= htmlspecialchars($promocion['codigoPromocion'], ENT_QUOTES, 'UTF-8') ?></strong>
-                        al reservar y tenés un <?= number_format((float) $promocion['descuentoPromocion'], 2, ',', '.') ?> % de descuento
-                        (hasta el <?= htmlspecialchars(date('d/m/Y', strtotime($promocion['fechaFinPromocion'])), ENT_QUOTES, 'UTF-8') ?>).
-                    </p>
+                <?php if ($promociones !== []): ?>
+                    <div class="ae-nota">
+                        <p class="mb-1">
+                            <strong><?= count($promociones) === 1 ? 'Promoción vigente' : 'Promociones vigentes' ?> de <?= htmlspecialchars($vuelo['nombreAerolinea'], ENT_QUOTES, 'UTF-8') ?>:</strong>
+                        </p>
+                        <ul class="mb-1">
+                            <?php foreach ($promociones as $promo): ?>
+                                <li>
+                                    <strong><?= htmlspecialchars($promo['codigoPromocion'], ENT_QUOTES, 'UTF-8') ?></strong>:
+                                    <?= htmlspecialchars($promo['descripcionPromocion'], ENT_QUOTES, 'UTF-8') ?>
+                                    (<?= number_format((float) $promo['descuentoPromocion'], 2, ',', '.') ?> % de descuento,
+                                    hasta el <?= htmlspecialchars(date('d/m/Y', strtotime($promo['fechaFinPromocion'])), ENT_QUOTES, 'UTF-8') ?>)
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <p class="mb-0">Al reservar ya viene aplicada, sin tener que escribir el código.</p>
+                    </div>
                 <?php endif; ?>
                 <a class="btn btn-primary w-100" href="<?= htmlspecialchars($urlReservar, ENT_QUOTES, 'UTF-8') ?>">
                     Reservar este vuelo
                 </a>
                 <p class="ae-nota mb-0">
-                    En el próximo paso elegís la cantidad de asientos y podés aplicar un código de promoción.
+                    En el próximo paso elegís la cantidad de asientos y la promoción.
                 </p>
             <?php else: ?>
-                <?php if ($promocion !== null): ?>
-                    <p class="ae-nota">
-                        <strong>Promoción vigente de <?= htmlspecialchars($vuelo['nombreAerolinea'], ENT_QUOTES, 'UTF-8') ?>:</strong>
-                        <?= htmlspecialchars($promocion['descripcionPromocion'], ENT_QUOTES, 'UTF-8') ?>.
-                        Ingresá el código <strong><?= htmlspecialchars($promocion['codigoPromocion'], ENT_QUOTES, 'UTF-8') ?></strong>
-                        al reservar y tenés un <?= number_format((float) $promocion['descuentoPromocion'], 2, ',', '.') ?> % de descuento
-                        (hasta el <?= htmlspecialchars(date('d/m/Y', strtotime($promocion['fechaFinPromocion'])), ENT_QUOTES, 'UTF-8') ?>).
-                    </p>
+                <?php if ($promociones !== []): ?>
+                    <div class="ae-nota">
+                        <p class="mb-1">
+                            <strong><?= count($promociones) === 1 ? 'Promoción vigente' : 'Promociones vigentes' ?> de <?= htmlspecialchars($vuelo['nombreAerolinea'], ENT_QUOTES, 'UTF-8') ?>:</strong>
+                        </p>
+                        <ul class="mb-1">
+                            <?php foreach ($promociones as $promo): ?>
+                                <li>
+                                    <strong><?= htmlspecialchars($promo['codigoPromocion'], ENT_QUOTES, 'UTF-8') ?></strong>:
+                                    <?= htmlspecialchars($promo['descripcionPromocion'], ENT_QUOTES, 'UTF-8') ?>
+                                    (<?= number_format((float) $promo['descuentoPromocion'], 2, ',', '.') ?> % de descuento,
+                                    hasta el <?= htmlspecialchars(date('d/m/Y', strtotime($promo['fechaFinPromocion'])), ENT_QUOTES, 'UTF-8') ?>)
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <p class="mb-0">Al reservar ya viene aplicada, sin tener que escribir el código.</p>
+                    </div>
                 <?php endif; ?>
                 <a class="btn btn-primary w-100" href="/login">Iniciar sesión para reservar</a>
                 <p class="ae-nota mb-0">

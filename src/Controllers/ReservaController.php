@@ -50,7 +50,7 @@ class ReservaController
         $contenidoHtml = Vista::render(dirname(__DIR__) . '/Views/pasajero/reserva-nueva.php', [
             'vuelo'       => $vuelo,
             'maxAsientos' => $maxAsientos,
-            'promocion'   => Promocion::vigenteDeAerolinea((int) $vuelo['codAerolinea']),
+            'promociones' => Promocion::vigentesDeAerolinea((int) $vuelo['codAerolinea']),
             'error'       => Session::getFlash('error'),
             'datos'       => $datos,
         ]);
@@ -238,6 +238,7 @@ class ReservaController
         $contenidoHtml = Vista::render(dirname(__DIR__) . '/Views/pasajero/reserva-detalle.php', [
             'reserva'      => $reserva,
             'sePuedeCancelar' => $this->sePuedeCancelar($reserva),
+            'sePuedeEditar' => $this->sePuedeEditar($reserva),
             'horasMinimas' => $this->horasMinimasCancelacion(),
             'vencimiento'  => $this->vencimientoDelPago($reserva),
             'exito'        => Session::getFlash('exito'),
@@ -269,6 +270,84 @@ class ReservaController
         ]);
 
         require dirname(__DIR__) . '/Views/layouts/base.php';
+    }
+
+    // --- Modificación ----------------------------------------------------
+
+    /**
+     * Formulario para cambiar el vuelo (otra fecha de la misma aerolínea y
+     * ruta) o la cantidad de asientos. Solo para reservas pendientes de pago:
+     * una vez pagada, no hay que devolver ni cobrar diferencias.
+     */
+    public function editar(string $id): void
+    {
+        Auth::requireLogin();
+
+        $reserva = $this->reservaPropia($id);
+
+        if ($reserva === null) {
+            return;
+        }
+
+        if (!$this->sePuedeEditar($reserva)) {
+            Session::flash('error', 'Solo se pueden modificar las reservas pendientes de pago.');
+            header('Location: /reservas/' . $reserva['codReserva']);
+            exit;
+        }
+
+        $tituloPagina = 'Modificar reserva ' . $reserva['codigoReserva'] . ' — AeroEB';
+        $breadcrumbs = [
+            ['texto' => 'Inicio', 'url' => '/'],
+            ['texto' => 'Mis reservas', 'url' => '/mi-cuenta/reservas'],
+            ['texto' => $reserva['codigoReserva'], 'url' => '/reservas/' . $reserva['codReserva']],
+            ['texto' => 'Modificar', 'url' => null],
+        ];
+        $contenidoHtml = Vista::render(dirname(__DIR__) . '/Views/pasajero/reserva-editar.php', [
+            'reserva'     => $reserva,
+            'vuelos'      => Vuelo::alternativos((int) $reserva['codVuelo']),
+            'maxAsientos' => self::MAX_ASIENTOS,
+            'error'       => Session::getFlash('error'),
+            'datos'       => Session::getFlash('datos', []),
+        ]);
+
+        require dirname(__DIR__) . '/Views/layouts/base.php';
+    }
+
+    public function actualizar(string $id): void
+    {
+        Auth::requireLogin();
+        $this->exigirCsrf();
+
+        $reserva = $this->reservaPropia($id);
+
+        if ($reserva === null) {
+            return;
+        }
+
+        $codVuelo = (int) ($_POST['codVuelo'] ?? 0);
+        $cantidad = (int) ($_POST['cantidad'] ?? 0);
+
+        if ($cantidad < 1 || $cantidad > self::MAX_ASIENTOS) {
+            $resultado = ['ok' => false, 'error' => 'La cantidad de asientos tiene que estar entre 1 y ' . self::MAX_ASIENTOS . '.'];
+        } else {
+            $resultado = Reserva::modificar((int) $reserva['codReserva'], $codVuelo, $cantidad);
+        }
+
+        if (!$resultado['ok']) {
+            Session::flash('error', $resultado['error']);
+            Session::flash('datos', ['codVuelo' => $codVuelo, 'cantidad' => $cantidad]);
+            header('Location: /reservas/' . $reserva['codReserva'] . '/editar');
+            exit;
+        }
+
+        Session::flash('exito', 'Modificamos la reserva ' . $reserva['codigoReserva'] . '. Revisá el nuevo total antes de pagar.');
+        header('Location: /reservas/' . $reserva['codReserva']);
+        exit;
+    }
+
+    private function sePuedeEditar(array $reserva): bool
+    {
+        return $reserva['estadoReserva'] === 'pendiente de pago';
     }
 
     // --- Cancelación ------------------------------------------------------

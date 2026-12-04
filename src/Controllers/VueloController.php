@@ -36,6 +36,12 @@ class VueloController
             'orden'      => (string) ($_GET['orden'] ?? 'horario'),
         ];
 
+        // Si "hasta" llega antes que "desde" (el selector no lo permite, pero
+        // la URL se puede escribir a mano), se invierten en vez de devolver vacío.
+        if ($filtros['fecha'] !== '' && $filtros['fechaHasta'] !== '' && $filtros['fechaHasta'] < $filtros['fecha']) {
+            [$filtros['fecha'], $filtros['fechaHasta']] = [$filtros['fechaHasta'], $filtros['fecha']];
+        }
+
         $huboBusqueda = $filtros['origen'] !== ''
             || $filtros['destino'] !== ''
             || $filtros['fecha'] !== ''
@@ -98,8 +104,8 @@ class VueloController
             ['texto' => $ruta, 'url' => null],
         ];
         $contenidoHtml = Vista::render(dirname(__DIR__) . '/Views/publico/vuelo-detalle.php', [
-            'vuelo'     => $vuelo,
-            'promocion' => Promocion::vigenteDeAerolinea((int) $vuelo['codAerolinea']),
+            'vuelo'       => $vuelo,
+            'promociones' => Promocion::vigentesDeAerolinea((int) $vuelo['codAerolinea']),
         ]);
 
         require dirname(__DIR__) . '/Views/layouts/base.php';

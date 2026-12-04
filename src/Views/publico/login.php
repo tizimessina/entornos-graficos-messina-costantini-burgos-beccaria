@@ -38,7 +38,7 @@
 
     <div>
         <label class="form-label" for="clave">Contraseña</label>
-        <input class="form-control" type="password" id="clave" name="clave" required>
+        <input class="form-control" type="password" data-ojito id="clave" name="clave" required>
     </div>
 
     <button class="btn btn-primary" type="submit">Iniciar sesión</button>

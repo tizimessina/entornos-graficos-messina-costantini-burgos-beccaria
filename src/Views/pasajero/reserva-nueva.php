@@ -2,12 +2,25 @@
 /**
  * @var array $vuelo
  * @var int $maxAsientos
- * @var array|null $promocion
+ * @var array $promociones  vigentes, de mayor a menor descuento
  * @var string|null $error
  * @var array $datos
  */
 $ruta = $vuelo['origenVuelo'] . ' → ' . $vuelo['destinoVuelo'];
 $pasoActual = 2;
+
+// Si vuelve de un error se respeta lo que había elegido; si no, viene
+// preseleccionada la de mayor descuento (la primera de la lista).
+$promoElegida = $datos['codigoPromo'] ?? ($promociones[0]['codigoPromocion'] ?? '');
+
+// Total estimado con la promoción elegida (el JS lo recalcula al cambiar algo).
+$descuentoElegido = 0.0;
+foreach ($promociones as $promo) {
+    if ($promo['codigoPromocion'] === $promoElegida) {
+        $descuentoElegido = (float) $promo['descuentoPromocion'];
+    }
+}
+$totalEstimado = (float) $vuelo['precioVuelo'] * (int) ($datos['cantidad'] ?? 1) * (1 - $descuentoElegido / 100);
 ?>
 <h1>Reservar vuelo</h1>
 
@@ -74,20 +87,37 @@ $pasoActual = 2;
                 </div>
 
                 <div>
-                    <label class="form-label" for="codigoPromo">Código de promoción (opcional)</label>
-                    <input class="form-control" type="text" id="codigoPromo" name="codigoPromo" maxlength="20"
-                           placeholder="Ej.: VERANO26"
-                           aria-describedby="ayuda-promo"
-                           value="<?= htmlspecialchars($datos['codigoPromo'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                    <p id="ayuda-promo">
-                        Si tenés un código vigente de esta aerolínea, el descuento se aplica al total.
-                        <?php if ($promocion !== null): ?>
-                            Hoy está vigente <strong><?= htmlspecialchars($promocion['codigoPromocion'], ENT_QUOTES, 'UTF-8') ?></strong>:
-                            <?= htmlspecialchars($promocion['descripcionPromocion'], ENT_QUOTES, 'UTF-8') ?>
-                            (<?= number_format((float) $promocion['descuentoPromocion'], 2, ',', '.') ?> % de descuento).
-                        <?php endif; ?>
-                    </p>
+                    <?php if ($promociones !== []): ?>
+                        <label class="form-label" for="codigoPromo">Promoción</label>
+                        <select class="form-select" id="codigoPromo" name="codigoPromo" aria-describedby="ayuda-promo">
+                            <?php foreach ($promociones as $promo): ?>
+                                <option value="<?= htmlspecialchars($promo['codigoPromocion'], ENT_QUOTES, 'UTF-8') ?>"
+                                        data-descuento="<?= htmlspecialchars((string) $promo['descuentoPromocion'], ENT_QUOTES, 'UTF-8') ?>"
+                                        <?= $promoElegida === $promo['codigoPromocion'] ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($promo['codigoPromocion'] . ' — ' . $promo['descripcionPromocion'], ENT_QUOTES, 'UTF-8') ?>
+                                    (−<?= number_format((float) $promo['descuentoPromocion'], 2, ',', '.') ?> %)
+                                </option>
+                            <?php endforeach; ?>
+                            <option value="" data-descuento="0" <?= $promoElegida === '' ? 'selected' : '' ?>>Sin promoción</option>
+                        </select>
+                        <p id="ayuda-promo">
+                            <?php if (count($promociones) === 1): ?>
+                                La promoción vigente de la aerolínea ya viene aplicada. Si no la querés usar, elegí "Sin promoción".
+                            <?php else: ?>
+                                Ya elegimos la promoción con mayor descuento. Podés cambiarla por otra o reservar sin promoción.
+                            <?php endif; ?>
+                        </p>
+                    <?php else: ?>
+                        <p>Este vuelo no tiene promociones vigentes: se cobra el precio base.</p>
+                    <?php endif; ?>
                 </div>
+
+                <p>
+                    Total estimado:
+                    <strong class="ae-dato" id="total-estimado" data-precio="<?= htmlspecialchars((string) $vuelo['precioVuelo'], ENT_QUOTES, 'UTF-8') ?>">
+                        $<?= number_format($totalEstimado, 2, ',', '.') ?>
+                    </strong>
+                </p>
 
                 <button class="btn btn-primary" type="submit">Reservar asientos</button>
 

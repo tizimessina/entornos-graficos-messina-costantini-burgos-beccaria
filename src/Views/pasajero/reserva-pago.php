@@ -99,8 +99,8 @@ $subtotal = (float) $reserva['precioUnitario'] * (int) $reserva['cantidadAsiento
                 </div>
                 <div>
                     <label class="form-label" for="tarjeta">Número de tarjeta</label>
-                    <input class="form-control" id="tarjeta" name="tarjeta" type="text" inputmode="numeric" maxlength="23" required autocomplete="off"
-                           pattern="[0-9 ]{13,23}" placeholder="0000 0000 0000 0000"
+                    <input class="form-control" id="tarjeta" name="tarjeta" type="text" data-tarjeta inputmode="numeric" maxlength="19" required autocomplete="off"
+                           pattern="[0-9 ]{13,19}" placeholder="0000 0000 0000 0000"
                            data-mensaje="Escribí los números de la tarjeta, sin letras."
                            <?= isset($errores['tarjeta']) ? 'aria-invalid="true" aria-describedby="error-tarjeta"' : '' ?>>
                     <?php if (isset($errores['tarjeta'])): ?>
@@ -123,7 +123,7 @@ $subtotal = (float) $reserva['precioUnitario'] * (int) $reserva['cantidadAsiento
                     <div class="col-6">
                         <div>
                             <label class="form-label" for="codigo">Código de seguridad</label>
-                            <input class="form-control" id="codigo" name="codigo" type="password" inputmode="numeric" maxlength="4" required autocomplete="off"
+                            <input class="form-control" id="codigo" name="codigo" type="password" data-ojito="1000" inputmode="numeric" maxlength="4" required autocomplete="off"
                                    pattern="[0-9]{3,4}" data-mensaje="Son 3 o 4 números."
                                    <?= isset($errores['codigo']) ? 'aria-invalid="true" aria-describedby="error-codigo"' : '' ?>>
                             <?php if (isset($errores['codigo'])): ?>

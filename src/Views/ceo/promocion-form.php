@@ -79,6 +79,7 @@ $valor = static function (string $campo, string $porDefecto = '') use ($datos, $
     <div>
         <label class="form-label" for="fechaFinPromocion">Vigente hasta</label>
         <input class="form-control" type="date" id="fechaFinPromocion" name="fechaFinPromocion" required
+               data-fecha-desde="fechaInicioPromocion"
                value="<?= htmlspecialchars($valor('fechaFinPromocion'), ENT_QUOTES, 'UTF-8') ?>"
                <?= isset($errores['fechaFinPromocion']) ? 'aria-invalid="true" aria-describedby="error-fin"' : '' ?>>
         <?php if (isset($errores['fechaFinPromocion'])): ?>

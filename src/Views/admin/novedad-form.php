@@ -86,6 +86,7 @@ $destacada = array_key_exists('destacadaNovedad', $datos)
     <div>
         <label class="form-label" for="fechaExpiracionNovedad">Deja de mostrarse el</label>
         <input class="form-control" type="date" id="fechaExpiracionNovedad" name="fechaExpiracionNovedad" required
+               data-fecha-desde="fechaPublicacionNovedad"
                value="<?= htmlspecialchars($valor('fechaExpiracionNovedad'), ENT_QUOTES, 'UTF-8') ?>"
                <?= isset($errores['fechaExpiracionNovedad']) ? 'aria-invalid="true" aria-describedby="error-expiracion"' : '' ?>>
         <?php if (isset($errores['fechaExpiracionNovedad'])): ?>

@@ -66,7 +66,7 @@ class AuthController
             ->maxLength('telefono', 20, 'El teléfono')
             ->required('clave', 'La contraseña')
             ->minLength('clave', self::CLAVE_MINIMA, 'La contraseña')
-            ->matches('clave2', 'clave', 'La repetición de la contraseña');
+            ->matches('clave2', 'clave', 'Las contraseñas no coinciden.');
 
         $errores = $validador->errors();
 
@@ -330,7 +330,7 @@ class AuthController
         $validador
             ->required('clave', 'La contraseña')
             ->minLength('clave', self::CLAVE_MINIMA, 'La contraseña')
-            ->matches('clave2', 'clave', 'La repetición de la contraseña');
+            ->matches('clave2', 'clave', 'Las contraseñas no coinciden.');
 
         if ($validador->fails()) {
             Session::flash('errores', $validador->errors());

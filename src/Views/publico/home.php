@@ -36,7 +36,7 @@
 
                 <div class="col-6 col-md-4 col-xl-2">
                     <label class="form-label" for="fechaHasta">Salida hasta</label>
-                    <input class="form-control" type="date" id="fechaHasta" name="fechaHasta">
+                    <input class="form-control" type="date" id="fechaHasta" name="fechaHasta" data-fecha-desde="fecha">
                 </div>
 
                 <div class="col-12 col-md-4 col-xl-2">

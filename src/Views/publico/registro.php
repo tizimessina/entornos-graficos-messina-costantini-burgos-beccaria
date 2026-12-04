@@ -93,7 +93,7 @@ $tipoElegido = $datos['tipo'] ?? 'pasajero';
 
     <div>
         <label class="form-label" for="clave">Contraseña</label>
-        <input class="form-control" type="password" id="clave" name="clave" minlength="8" required
+        <input class="form-control" type="password" data-ojito id="clave" name="clave" minlength="8" required
                aria-describedby="ayuda-clave<?= isset($errores['clave']) ? ' error-clave' : '' ?>"
                <?= isset($errores['clave']) ? 'aria-invalid="true"' : '' ?>>
         <p id="ayuda-clave">Tiene que tener al menos 8 caracteres.</p>
@@ -104,7 +104,8 @@ $tipoElegido = $datos['tipo'] ?? 'pasajero';
 
     <div>
         <label class="form-label" for="clave2">Repetir contraseña</label>
-        <input class="form-control" type="password" id="clave2" name="clave2" minlength="8" required
+        <input class="form-control" type="password" data-ojito id="clave2" name="clave2" minlength="8" required
+               data-igual-a="clave"
                <?= isset($errores['clave2']) ? 'aria-invalid="true" aria-describedby="error-clave2"' : '' ?>>
         <?php if (isset($errores['clave2'])): ?>
             <p id="error-clave2" role="alert"><?= htmlspecialchars($errores['clave2'], ENT_QUOTES, 'UTF-8') ?></p>

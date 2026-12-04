@@ -270,8 +270,8 @@ enteras en cero, y está bien que así sea.
 ## 20. Test de Validación de Estándares
 
 - [x] Realizó los test de validación de HTML.
-  - *68 páginas con el W3C Nu Html Checker (22 públicas leídas desde producción y 46 con
-    sesión): **0 errores y 0 advertencias.** Reportes en `docs/validaciones/html-w3c/`.*
+  - *74 páginas con el W3C Nu Html Checker (23 públicas y 51 con sesión; revalidadas el
+    04/12/2026 después de las correcciones): **0 errores y 0 advertencias.** Reportes en `docs/validaciones/html-w3c/`.*
 - [x] Realizó los test de validación de CSS.
   - *`estilos.css` publicado, validador de CSS del W3C, perfil CSS3+SVG: **válido, 0 errores**.
     Las 23 advertencias son la nota genérica de que las variables CSS no se chequean de forma
