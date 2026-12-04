@@ -38,6 +38,10 @@ class Promocion
      * de mayor a menor descuento: la primera es la mejor. Se muestran en la
      * ficha del vuelo y en el desplegable de la reserva. Si no hay ninguna,
      * devuelve una lista vacía.
+     *
+     * Por el enunciado hay como mucho una vigente por aerolínea (ver
+     * aprobadaSuperpuesta), pero devolver una lista deja a las vistas listas
+     * por si esa regla cambia, sin tener que tocarlas.
      */
     public static function vigentesDeAerolinea(int $codAerolinea): array
     {

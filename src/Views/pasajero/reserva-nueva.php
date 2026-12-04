@@ -101,7 +101,11 @@ $totalEstimado = (float) $vuelo['precioVuelo'] * (int) ($datos['cantidad'] ?? 1)
                             <option value="" data-descuento="0" <?= $promoElegida === '' ? 'selected' : '' ?>>Sin promoción</option>
                         </select>
                         <p id="ayuda-promo">
-                            Ya elegimos la promoción con mayor descuento. Podés cambiarla por otra o reservar sin promoción.
+                            <?php if (count($promociones) === 1): ?>
+                                La promoción vigente de la aerolínea ya viene aplicada. Si no la querés usar, elegí "Sin promoción".
+                            <?php else: ?>
+                                Ya elegimos la promoción con mayor descuento. Podés cambiarla por otra o reservar sin promoción.
+                            <?php endif; ?>
                         </p>
                     <?php else: ?>
                         <p>Este vuelo no tiene promociones vigentes: se cobra el precio base.</p>

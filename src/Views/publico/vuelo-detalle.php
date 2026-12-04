@@ -121,7 +121,7 @@ $urlReservar = '/vuelos/' . (int) $vuelo['codVuelo'] . '/reservar'
                                 </li>
                             <?php endforeach; ?>
                         </ul>
-                        <p class="mb-0">Al reservar, la de mayor descuento ya viene elegida.</p>
+                        <p class="mb-0">Al reservar ya viene aplicada, sin tener que escribir el código.</p>
                     </div>
                 <?php endif; ?>
                 <a class="btn btn-primary w-100" href="<?= htmlspecialchars($urlReservar, ENT_QUOTES, 'UTF-8') ?>">
@@ -146,7 +146,7 @@ $urlReservar = '/vuelos/' . (int) $vuelo['codVuelo'] . '/reservar'
                                 </li>
                             <?php endforeach; ?>
                         </ul>
-                        <p class="mb-0">Al reservar, la de mayor descuento ya viene elegida.</p>
+                        <p class="mb-0">Al reservar ya viene aplicada, sin tener que escribir el código.</p>
                     </div>
                 <?php endif; ?>
                 <a class="btn btn-primary w-100" href="/login">Iniciar sesión para reservar</a>
