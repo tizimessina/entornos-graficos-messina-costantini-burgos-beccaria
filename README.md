@@ -165,8 +165,8 @@ El detalle de qué se cumple y qué no, con su justificación, está en el check
 
 ## Uso de herramientas de IA
 
-El uso de IA (Claude, ChatGPT, Copilot, etc.) está permitido, pero el grupo tiene que
-poder explicar cualquier línea de código o decisión del informe, sin importar quién la
+La cátedra permite usar herramientas de IA, con la condición de que el grupo pueda
+explicar cualquier línea de código o decisión del informe, sin importar quién la
 haya escrito. El detalle de qué se usó, para qué y qué se verificó está en el capítulo
 15 del informe y en el checklist de `docs/checklists/`.
 

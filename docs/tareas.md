@@ -308,10 +308,11 @@ composer install --no-dev --optimize-autoloader
 
 ## 10. Cierre
 
-- [x] Informe final en `docs/informe/` (Word y PDF, 61 páginas, puntos 1 a 17). El
+- [x] Informe final en `docs/informe/` (Word y PDF, 60 páginas, puntos 1 a 17). El
       presupuesto usa fuentes con fecha y el ROI marca sus supuestos como supuestos
-- [ ] Completar lo resaltado en amarillo en el informe: capturas de W3C y TAW, otras
-      herramientas de IA, conclusión en primera persona y revisar las fuentes
+- [x] Sacar las marcas pendientes del informe y sumar las correcciones de la entrega
+      (versión 2.1, 04/12/2026)
+- [ ] Pegar en el punto 14 del informe las capturas del W3C (HTML y CSS) y de TAW
 - [ ] Pasar el Link Checker del W3C sobre la URL pública
 - [x] Repasar la checklist completa de la cátedra en `docs/checklists/`: quedan sin tildar
       solo los ítems que dependen del grupo (commits por integrante, prueba con alguien de

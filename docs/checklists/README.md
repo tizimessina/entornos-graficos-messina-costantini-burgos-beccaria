@@ -280,9 +280,9 @@ enteras en cero, y está bien que así sea.
   - *TAW (WCAG 2.1 AA) sobre 6 páginas publicadas: **0 problemas automáticos**. Lighthouse:
     100 en accesibilidad. Detalle en `docs/validaciones/taw/`.*
 - [ ] Pegó reportes de cada uno de los test de validación en el informe
-  - *El de Lighthouse ya está en el informe. Faltan las capturas del W3C (HTML y CSS) y de
-    TAW, que se sacan desde las páginas de cada servicio: están marcadas "COMPLETAR" en el
-    punto 14 del informe.*
+  - *El de Lighthouse ya está en el informe y los reportes completos del W3C y de TAW están
+    en `docs/validaciones/`. Faltan las capturas del W3C (HTML y CSS) y de TAW en el punto 14
+    del informe, que se sacan desde las páginas de cada servicio con la URL pública.*
 - [x] Explicó lo mostrado en los reportes.
   - *Informe, punto 14, y `docs/validaciones/README.md`.*
 - [x] Realizó los cambios sugeridos por los test de validación.
@@ -316,9 +316,8 @@ explicar, no deben entregarlo.
 
 El informe debe incluir una sección "Uso de herramientas de IA" (media carilla alcanza, no debe ser extenso) con:
 
-- [ ] *Qué herramientas usaron* (nombre y versión aproximada).
-  - *Informe, punto 15: está Claude Code. Cada integrante tiene que agregar las que haya usado
-    (marcado "COMPLETAR").*
+- [x] *Qué herramientas usaron* (nombre y versión aproximada).
+  - *Informe, punto 15: Claude Code, la única herramienta de IA que usó el grupo.*
 - [x] *Para qué las usaron*: código, redacción del informe, diagramas, estimaciones,
       debugging, traducción, etc.
 - [x] *Qué verificaron y cómo*: para el código y los datos generados, qué chequearon
