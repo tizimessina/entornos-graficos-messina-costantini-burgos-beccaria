@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Models\IntentoLogin;
 use App\Models\Usuario;
 
 /**
@@ -31,28 +32,24 @@ class Auth
      * decir cuál de los dos falló: de lo contrario se podría averiguar qué
      * direcciones están registradas.
      *
-     * Después de MAX_INTENTOS contraseñas incorrectas seguidas la cuenta no
-     * deja entrar por MINUTOS_BLOQUEO minutos, ni siquiera con la contraseña
-     * correcta: es lo que frena a quien prueba contraseñas una tras otra.
-     * Contrapartida asumida: el aviso de bloqueo deja saber que la dirección
-     * existe, y alguien podría bloquear a propósito una cuenta ajena por un
-     * rato. Se acepta porque el bloqueo es corto y restablecer la contraseña
-     * lo levanta en el momento.
+     * Después de MAX_INTENTOS intentos fallidos seguidos desde la misma
+     * conexión con el mismo email, ese par no puede entrar por
+     * MINUTOS_BLOQUEO minutos, ni siquiera con la contraseña correcta: es lo
+     * que frena a quien prueba contraseñas una tras otra. El contador es por
+     * IP + email (IntentoLogin), así que desde otra conexión no se puede
+     * bloquear una cuenta ajena, y se cuenta también para emails que no
+     * existen, así que el bloqueo no revela qué direcciones están registradas.
      */
-    public static function intentar(string $email, string $password): string
+    public static function intentar(string $email, string $password, string $ip): string
     {
-        $usuario = Usuario::findPorEmail($email);
-
-        if (!$usuario) {
-            return self::CREDENCIALES_INVALIDAS;
-        }
-
-        if ((int) $usuario['bloqueado'] === 1) {
+        if (IntentoLogin::estaBloqueado($ip, $email)) {
             return self::BLOQUEADO;
         }
 
-        if (!password_verify($password, $usuario['claveUsuario'])) {
-            Usuario::registrarIntentoFallido((int) $usuario['codusuario'], self::MAX_INTENTOS, self::MINUTOS_BLOQUEO);
+        $usuario = Usuario::findPorEmail($email);
+
+        if (!$usuario || !password_verify($password, $usuario['claveUsuario'])) {
+            IntentoLogin::registrarFallo($ip, $email, self::MAX_INTENTOS, self::MINUTOS_BLOQUEO);
 
             return self::CREDENCIALES_INVALIDAS;
         }
@@ -61,6 +58,7 @@ class Auth
             return $usuario['estadoCuenta'];
         }
 
+        IntentoLogin::olvidar($ip, $email);
         Usuario::registrarAccesoCorrecto((int) $usuario['codusuario']);
         self::iniciarSesionDe($usuario);
 

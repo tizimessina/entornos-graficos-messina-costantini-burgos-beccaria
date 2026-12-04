@@ -83,9 +83,7 @@ CREATE TABLE usuarios (
     tokenRecuperacion         CHAR(64)          NULL,
     tokenRecuperacionExpira   DATETIME          NULL,
 
-    -- Auditoría y control de acceso
-    intentosFallidos          TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    bloqueadoHasta            DATETIME          NULL,
+    -- Auditoría
     fechaAltaUsuario          DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
     ultimoAccesoUsuario       DATETIME          NULL,
 
@@ -316,6 +314,26 @@ CREATE TABLE contacto (
 
     PRIMARY KEY (codContacto),
     KEY idx_contacto_leido (leidoContacto, fechaContacto)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+
+-- =====================================================================
+-- 8. INTENTOS DE LOGIN
+--    Intentos fallidos contados por par IP + email, también para emails
+--    que no están registrados. Sin FK a usuarios a propósito: así el
+--    bloqueo no revela qué direcciones existen, y desde otra conexión no
+--    se puede dejar afuera al dueño de una cuenta.
+-- =====================================================================
+CREATE TABLE intentos_login (
+    ipIntento         VARCHAR(45)       NOT NULL,
+    emailIntento      VARCHAR(100)      NOT NULL,
+    cantidadIntentos  TINYINT UNSIGNED  NOT NULL DEFAULT 0,
+    bloqueadoHasta    DATETIME              NULL,
+    ultimoIntento     DATETIME          NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (ipIntento, emailIntento),
+    KEY idx_intentos_login_email (emailIntento),
+    KEY idx_intentos_login_ultimo (ultimoIntento)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 
