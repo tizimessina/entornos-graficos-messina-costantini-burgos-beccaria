@@ -106,6 +106,31 @@ class Validator
         return $this;
     }
 
+    /**
+     * Dirección de una imagen: una ruta dentro del sitio (/assets/img/verano.jpg)
+     * o una URL http/https completa. En los dos casos tiene que terminar en una
+     * extensión de imagen. Vacío pasa: si el campo es obligatorio, va required().
+     */
+    public function imagen(string $campo, string $etiqueta): static
+    {
+        $valor = (string) $this->valor($campo);
+        if ($valor === '') {
+            return $this;
+        }
+
+        $extension = '/\.(jpe?g|png|webp|gif|svg)$/i';
+        $esRutaLocal = preg_match('#^/(?!/)[A-Za-z0-9._\-/]+$#', $valor) === 1 && !str_contains($valor, '..');
+        $esUrl = filter_var($valor, FILTER_VALIDATE_URL) !== false
+            && in_array(strtolower((string) parse_url($valor, PHP_URL_SCHEME)), ['http', 'https'], true);
+        $ruta = $esUrl ? (string) parse_url($valor, PHP_URL_PATH) : $valor;
+
+        if (!($esRutaLocal || $esUrl) || preg_match($extension, $ruta) !== 1) {
+            $this->agregarError($campo, "$etiqueta tiene que ser una ruta del sitio o una URL http/https que termine en .jpg, .png, .webp, .gif o .svg.");
+        }
+
+        return $this;
+    }
+
     /** El valor tiene que ser uno de los de la lista (por ejemplo, las opciones de un select). */
     public function in(string $campo, array $permitidos, string $mensaje): static
     {

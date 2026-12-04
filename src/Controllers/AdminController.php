@@ -709,7 +709,7 @@ class AdminController
         $validador
             ->required('tituloNovedad', 'El título')->maxLength('tituloNovedad', 100, 'El título')
             ->required('textoNovedad', 'El texto')->maxLength('textoNovedad', 200, 'El texto')
-            ->maxLength('imagenNovedad', 255, 'La imagen')
+            ->maxLength('imagenNovedad', 255, 'La imagen')->imagen('imagenNovedad', 'La imagen')
             ->maxLength('textoAlternativoImagen', 150, 'El texto alternativo')
             ->required('fechaPublicacionNovedad', 'La fecha de publicación')->date('fechaPublicacionNovedad', 'La fecha de publicación')
             ->required('fechaExpiracionNovedad', 'La fecha de expiración')->date('fechaExpiracionNovedad', 'La fecha de expiración');

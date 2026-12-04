@@ -21,12 +21,6 @@ credentials.json
 node_modules/
 package-lock.json
 
-# ---------- CONTENIDO SUBIDO POR USUARIOS ----------
-public/uploads/*
-!public/uploads/.gitkeep
-!public/uploads/*/
-!public/uploads/**/.gitkeep
-
 # ---------- CACHÉ, SESIONES Y TEMPORALES ----------
 /cache/
 /tmp/
