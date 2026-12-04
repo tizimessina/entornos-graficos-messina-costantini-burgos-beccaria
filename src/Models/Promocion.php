@@ -34,11 +34,12 @@ class Promocion
     }
 
     /**
-     * La promoción que hoy se puede usar en los vuelos de una aerolínea, para
-     * mostrarla en la ficha del vuelo y al reservar. Como hay una sola vigente
-     * por aerolínea, devuelve una o ninguna.
+     * Las promociones que hoy se pueden usar en los vuelos de una aerolínea,
+     * de mayor a menor descuento: la primera es la mejor. Se muestran en la
+     * ficha del vuelo y en el desplegable de la reserva. Si no hay ninguna,
+     * devuelve una lista vacía.
      */
-    public static function vigenteDeAerolinea(int $codAerolinea): ?array
+    public static function vigentesDeAerolinea(int $codAerolinea): array
     {
         $stmt = Database::getInstance()->prepare(
             "SELECT codigoPromocion, descripcionPromocion, descuentoPromocion, fechaFinPromocion
@@ -47,12 +48,11 @@ class Promocion
                 AND estadoPromocion = 'aprobada'
                 AND CURDATE() BETWEEN fechaInicioPromocion AND fechaFinPromocion
                 AND (usosMaximos IS NULL OR usosRealizados < usosMaximos)
-              ORDER BY fechaInicioPromocion DESC
-              LIMIT 1"
+              ORDER BY descuentoPromocion DESC, fechaFinPromocion"
         );
         $stmt->execute(['aerolinea' => $codAerolinea]);
 
-        return $stmt->fetch() ?: null;
+        return $stmt->fetchAll();
     }
 
     /**

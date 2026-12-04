@@ -98,8 +98,8 @@ class VueloController
             ['texto' => $ruta, 'url' => null],
         ];
         $contenidoHtml = Vista::render(dirname(__DIR__) . '/Views/publico/vuelo-detalle.php', [
-            'vuelo'     => $vuelo,
-            'promocion' => Promocion::vigenteDeAerolinea((int) $vuelo['codAerolinea']),
+            'vuelo'       => $vuelo,
+            'promociones' => Promocion::vigentesDeAerolinea((int) $vuelo['codAerolinea']),
         ]);
 
         require dirname(__DIR__) . '/Views/layouts/base.php';
