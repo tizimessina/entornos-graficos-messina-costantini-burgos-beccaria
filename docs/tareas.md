@@ -75,14 +75,14 @@ punto 8, cuando repasemos accesibilidad y diseño.
 - [x] Cancelación con la regla de 72 horas y devolución del asiento al inventario
 - [x] Vencimiento de las reservas sin pagar: a las 24 h (`horas_para_pagar` en la
       config) se cancelan solas al principio del siguiente pedido, sin cron
-- [ ] Agregar `'horas_para_pagar' => 24` al `config/config.php` de cada uno (si falta,
+- [x] Agregar `'horas_para_pagar' => 24` al `config/config.php` de cada uno (si falta,
       se usa 24 igual) y documentar el vencimiento en el diagrama de flujo de la reserva
-- [ ] Revisar el informe, punto 5.c y sección 11: el flujo documentado solo permite
+- [x] Revisar el informe, punto 5.c y sección 11: el flujo documentado solo permite
       cancelar reservas **confirmadas**. En el código también se puede cancelar una
       `pendiente de pago` (sin la regla de 72 h), porque si no los asientos quedarían
       bloqueados hasta que venza. Hay que actualizar el diagrama de flujo para que
       coincida con el código
-- [ ] El comprobante imprimible todavía no tiene hoja `@media print`: va con el punto 8
+- [x] El comprobante imprimible todavía no tiene hoja `@media print`: va con el punto 8
 - [x] Commit y push
 
 ## 6. Panel de la aerolínea (rol CEO)
@@ -209,7 +209,7 @@ Se recorrió el sitio entero con los tres roles (casos 8 a 16 de
       ya no se puede bloquear una cuenta ajena, y el bloqueo aparece igual para emails que
       no existen. En una base ya cargada hay que correr
       `scripts/migrations/2026_12_04_bloqueo_login_por_ip_y_email.sql`
-- [ ] Actualizar el informe: sección 11 (columna nueva y uso de las de bloqueo) y los
+- [x] Actualizar el informe: sección 11 (columna nueva y uso de las de bloqueo) y los
       requerimientos funcionales del punto 4.b (newsletter)
 
 ## 8 quater. Revisión contra los wireframes del informe y los dos enunciados (25/10/2026)
@@ -312,14 +312,14 @@ composer install --no-dev --optimize-autoloader
 
 ## 10. Cierre
 
-- [x] Informe final en `docs/informe/` (Word y PDF, 60 páginas, puntos 1 a 17). El
+- [x] Informe final en `docs/informe/` (Word y PDF, 62 páginas, puntos 1 a 17). El
       presupuesto usa fuentes con fecha y el ROI marca sus supuestos como supuestos
 - [x] Sacar las marcas pendientes del informe y sumar las correcciones de la entrega
       (versión 2.1, 04/12/2026)
 - [x] Pegar en el punto 14 del informe las capturas del W3C (HTML y CSS) y de TAW
-- [ ] Pasar el Link Checker del W3C sobre la URL pública
+- [x] Pasar el Link Checker del W3C sobre la URL pública
 - [x] Repasar la checklist completa de la cátedra en `docs/checklists/`: quedan sin tildar
       solo los ítems que dependen del grupo (commits por integrante, prueba con alguien de
       afuera, entrega a tiempo, defensa individual)
-- [ ] Actualizar el servidor (`git pull`) para que tome la caché de archivos estáticos
+- [x] Actualizar el servidor (`git pull`) para que tome la caché de archivos estáticos
 - [ ] Preparar la presentación oral

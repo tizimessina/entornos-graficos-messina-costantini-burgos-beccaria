@@ -123,8 +123,10 @@ de modificación del archivo en la URL para que un cambio no quede en caché).
 
 Se recorrieron los 34 enlaces internos de las páginas públicas en producción: todos
 responden. Las páginas privadas redirigen al inicio de sesión, como corresponde. El
-[Link Checker del W3C](https://validator.w3.org/checklink) en línea tiene una verificación
-anti-robots, así que hay que pasarlo desde el navegador.
+[Link Checker del W3C](https://validator.w3.org/checklink) se pasó desde el navegador (tiene
+una verificación anti-robots) sobre la portada publicada el 04/12/2026: ningún enlace roto y
+11 anclas válidas. El único aviso es `mailto:contacto@aeroeb.com.ar`, porque la herramienta no
+verifica ese tipo de enlace.
 
 ## Consola del navegador
 

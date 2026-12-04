@@ -35,7 +35,7 @@ Los reportes de las validaciones están en [`../validaciones/`](../validaciones/
 |---|---|---|
 | ¿El diseño es eficiente, rápido e intuitivo? | Sí | La portada pesa 379 KB sin comprimir (81 KB con gzip). Bootstrap se sirve desde el propio sitio |
 | ¿El menú aparece en un lugar destacado y se ve fácilmente? | Sí | Barra fija debajo del encabezado, igual en todas las páginas |
-| ¿Verificó la consistencia de todos los enlaces? | Sí | Se recorrieron todos los enlaces internos de las páginas públicas: ninguno roto. El verificador del W3C queda **pendiente** de la URL pública |
+| ¿Verificó la consistencia de todos los enlaces? | Sí | Se recorrieron todos los enlaces internos de las páginas públicas y se pasó el Link Checker del W3C sobre la portada publicada: ningún enlace roto |
 | ¿Cuenta con un mapa o buscador para el acceso directo a los contenidos? | Sí | Tiene los dos: mapa del sitio en el pie y buscador en el encabezado |
 | ¿Mantiene una navegación consistente en todas las pantallas? | Sí | Misma plantilla en todas: encabezado, menú, migas de pan y pie |
 
@@ -53,7 +53,7 @@ Los reportes de las validaciones están en [`../validaciones/`](../validaciones/
 |---|---|---|
 | ¿El HTML fue validado en w3c.org? | Sí | 74 páginas, 0 errores y 0 advertencias, con el validador Nu del W3C (23 públicas y 51 con sesión; revalidadas el 04/12/2026) |
 | ¿Las hojas de estilo fueron aprobadas en w3c.org? | Sí | `estilos.css` publicado: válido, 0 errores. Las 23 advertencias son la nota del validador sobre variables CSS |
-| ¿Comprobó la consistencia de los enlaces con el verificador del W3C? | Pendiente | Se recorrieron los 34 enlaces internos en producción y ninguno está roto. Falta pasar el Link Checker del W3C, que tiene una verificación anti-robots y se usa desde el navegador |
+| ¿Comprobó la consistencia de los enlaces con el verificador del W3C? | Sí | Link Checker del W3C sobre la portada publicada (04/12/2026): ningún enlace roto y 11 anclas válidas. El único aviso es el enlace `mailto:`, que la herramienta no verifica por diseño. Además se recorrieron los 34 enlaces internos en producción |
 
 ### Atención de errores
 
