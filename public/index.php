@@ -147,6 +147,8 @@ $router->get('/reservas/{id}/pago', [ReservaController::class, 'mostrarPago']);
 $router->post('/reservas/{id}/pago', [ReservaController::class, 'confirmarPago']);
 $router->get('/reservas/{id}/comprobante', [ReservaController::class, 'comprobante']);
 $router->post('/reservas/{id}/cancelar', [ReservaController::class, 'cancelar']);
+$router->get('/reservas/{id}/editar', [ReservaController::class, 'editar']);
+$router->post('/reservas/{id}/editar', [ReservaController::class, 'actualizar']);
 
 // Panel de la aerolínea (rol CEO)
 $router->get('/panel', [CeoController::class, 'panel']);

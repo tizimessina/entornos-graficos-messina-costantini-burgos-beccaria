@@ -109,6 +109,118 @@ class Reserva
         }
     }
 
+    /**
+     * Cambia el vuelo y/o la cantidad de asientos de una reserva pendiente de
+     * pago. Solo se puede pasar a otro vuelo de la misma aerolínea y ruta.
+     *
+     * Igual que al crearla, todo va en una transacción con FOR UPDATE sobre
+     * los dos vuelos (el viejo y el nuevo, en orden de código para que dos
+     * ediciones cruzadas no se bloqueen entre sí). Los asientos de la reserva
+     * vuelven al vuelo viejo y se descuentan del nuevo; el trigger solo actúa
+     * al cancelar, por eso acá se mueven a mano.
+     *
+     * Se mantienen el localizador, la promoción ya aplicada y fechaReserva:
+     * editar no extiende el plazo para pagar.
+     *
+     * @return array{ok: bool, error?: string}
+     */
+    public static function modificar(int $codReserva, int $codVueloNuevo, int $cantidad): array
+    {
+        $pdo = Database::getInstance();
+        $pdo->beginTransaction();
+
+        try {
+            $stmt = $pdo->prepare(
+                "SELECT codVuelo, cantidadAsientos, descuentoAplicado
+                   FROM reservas
+                  WHERE codReserva = :cod AND estadoReserva = 'pendiente de pago'
+                  FOR UPDATE"
+            );
+            $stmt->execute(['cod' => $codReserva]);
+            $reserva = $stmt->fetch();
+
+            if (!$reserva) {
+                $pdo->rollBack();
+
+                return ['ok' => false, 'error' => 'Solo se pueden modificar las reservas pendientes de pago.'];
+            }
+
+            $codVueloViejo = (int) $reserva['codVuelo'];
+            $cantidadVieja = (int) $reserva['cantidadAsientos'];
+
+            $stmt = $pdo->prepare(
+                'SELECT v.codVuelo, v.codAerolinea, v.origenVuelo, v.destinoVuelo,
+                        v.precioVuelo, v.asientosDisponibles,
+                        (' . Vuelo::RESERVABLE . ') AS reservable
+                   FROM vuelos v
+                   JOIN aerolineas a ON a.codAerolinea = v.codAerolinea
+                  WHERE v.codVuelo IN (:viejo, :nuevo)
+                  ORDER BY v.codVuelo
+                  FOR UPDATE'
+            );
+            $stmt->execute(['viejo' => $codVueloViejo, 'nuevo' => $codVueloNuevo]);
+
+            $vuelos = [];
+            foreach ($stmt->fetchAll() as $fila) {
+                $vuelos[(int) $fila['codVuelo']] = $fila;
+            }
+
+            $viejo = $vuelos[$codVueloViejo] ?? null;
+            $nuevo = $vuelos[$codVueloNuevo] ?? null;
+
+            if ($viejo === null || $nuevo === null || !Vuelo::sePuedeReservar($nuevo)
+                || $nuevo['codAerolinea'] !== $viejo['codAerolinea']
+                || $nuevo['origenVuelo'] !== $viejo['origenVuelo']
+                || $nuevo['destinoVuelo'] !== $viejo['destinoVuelo']) {
+                $pdo->rollBack();
+
+                return ['ok' => false, 'error' => 'Ese vuelo no está disponible para cambiar la reserva.'];
+            }
+
+            // Si se queda en el mismo vuelo, sus propios asientos cuentan como libres.
+            $libres = (int) $nuevo['asientosDisponibles'] + ($codVueloNuevo === $codVueloViejo ? $cantidadVieja : 0);
+
+            if ($libres < $cantidad) {
+                $pdo->rollBack();
+
+                return ['ok' => false, 'error' => 'No quedan suficientes asientos disponibles en ese vuelo.'];
+            }
+
+            // Primero se devuelven y después se descuentan: la columna es UNSIGNED.
+            $pdo->prepare('UPDATE vuelos SET asientosDisponibles = asientosDisponibles + :cant WHERE codVuelo = :cod')
+                ->execute(['cant' => $cantidadVieja, 'cod' => $codVueloViejo]);
+            $pdo->prepare('UPDATE vuelos SET asientosDisponibles = asientosDisponibles - :cant WHERE codVuelo = :cod')
+                ->execute(['cant' => $cantidad, 'cod' => $codVueloNuevo]);
+
+            $precioUnitario = (float) $nuevo['precioVuelo'];
+            $descuento = (float) $reserva['descuentoAplicado'];
+            $montoTotal = round($precioUnitario * $cantidad * (1 - $descuento / 100), 2);
+
+            $pdo->prepare(
+                'UPDATE reservas
+                    SET codVuelo = :vuelo, cantidadAsientos = :cantidad,
+                        precioUnitario = :precio, montoTotal = :total
+                  WHERE codReserva = :cod'
+            )->execute([
+                'vuelo'    => $codVueloNuevo,
+                'cantidad' => $cantidad,
+                'precio'   => $precioUnitario,
+                'total'    => $montoTotal,
+                'cod'      => $codReserva,
+            ]);
+
+            $pdo->commit();
+
+            return ['ok' => true];
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            throw $e;
+        }
+    }
+
     private static function localizadorUnico(PDO $pdo): string
     {
         $stmt = $pdo->prepare('SELECT 1 FROM reservas WHERE codigoReserva = :codigo');

@@ -2,6 +2,7 @@
 /**
  * @var array $reserva
  * @var bool $sePuedeCancelar
+ * @var bool $sePuedeEditar
  * @var int $horasMinimas
  * @var \DateTimeImmutable $vencimiento
  * @var string|null $exito
@@ -113,6 +114,11 @@ $subtotal = (float) $reserva['precioUnitario'] * (int) $reserva['cantidadAsiento
                 <a class="btn btn-primary w-100 mb-3" href="/reservas/<?= (int) $reserva['codReserva'] ?>/pago">
                     Pagar esta reserva
                 </a>
+                <?php if ($sePuedeEditar): ?>
+                    <a class="btn btn-outline-primary w-100 mb-3" href="/reservas/<?= (int) $reserva['codReserva'] ?>/editar">
+                        Cambiar fecha o asientos
+                    </a>
+                <?php endif; ?>
             <?php elseif ($estado === 'confirmada'): ?>
                 <p class="ae-apagado">
                     Tu reserva está confirmada. Presentá el localizador al hacer el check-in.

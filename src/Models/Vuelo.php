@@ -182,6 +182,30 @@ class Vuelo
         return (int) $vuelo['reservable'] === 1;
     }
 
+    /**
+     * Vuelos a los que se puede pasar una reserva al editarla: misma
+     * aerolínea, mismo origen y mismo destino, y que todavía se puedan
+     * reservar. Incluye el vuelo actual, para poder cambiar solo los asientos.
+     */
+    public static function alternativos(int $codVueloActual): array
+    {
+        $stmt = Database::getInstance()->prepare(
+            'SELECT v.codVuelo, v.numeroVuelo, v.fechaSalidaVuelo, v.horaSalidaVuelo,
+                    v.precioVuelo, v.asientosDisponibles
+               FROM vuelos v
+               JOIN aerolineas a ON a.codAerolinea = v.codAerolinea
+               JOIN vuelos actual ON actual.codVuelo = :actual
+              WHERE v.codAerolinea = actual.codAerolinea
+                AND v.origenVuelo = actual.origenVuelo
+                AND v.destinoVuelo = actual.destinoVuelo
+                AND ' . self::RESERVABLE . '
+              ORDER BY v.fechaSalidaVuelo, v.horaSalidaVuelo'
+        );
+        $stmt->execute(['actual' => $codVueloActual]);
+
+        return $stmt->fetchAll();
+    }
+
     /** Próximos vuelos de una aerolínea, para su ficha pública. */
     public static function delAerolinea(int $codAerolinea, int $limite = 20): array
     {
