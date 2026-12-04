@@ -279,10 +279,9 @@ enteras en cero, y está bien que así sea.
 - [x] Realizó los test de validación de ACCESIBLIDAD.
   - *TAW (WCAG 2.1 AA) sobre 6 páginas publicadas: **0 problemas automáticos**. Lighthouse:
     100 en accesibilidad. Detalle en `docs/validaciones/taw/`.*
-- [ ] Pegó reportes de cada uno de los test de validación en el informe
-  - *El de Lighthouse ya está en el informe y los reportes completos del W3C y de TAW están
-    en `docs/validaciones/`. Faltan las capturas del W3C (HTML y CSS) y de TAW en el punto 14
-    del informe, que se sacan desde las páginas de cada servicio con la URL pública.*
+- [x] Pegó reportes de cada uno de los test de validación en el informe
+  - *Informe, punto 14: capturas del W3C (HTML y CSS), de TAW y de Lighthouse sobre la
+    portada publicada (figuras 26 a 29). Los reportes completos están en `docs/validaciones/`.*
 - [x] Explicó lo mostrado en los reportes.
   - *Informe, punto 14, y `docs/validaciones/README.md`.*
 - [x] Realizó los cambios sugeridos por los test de validación.

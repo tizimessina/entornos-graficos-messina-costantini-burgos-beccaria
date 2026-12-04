@@ -139,7 +139,7 @@ estado se aplica igual y el panel lo confirma en pantalla.
 - [x] Validar HTML y CSS en el W3C: **37 páginas, 0 errores y 0 advertencias** en HTML, y
       0 errores en CSS. Los reportes quedaron en `docs/validaciones/`
 - [x] Pasar TAW sobre la URL pública: 0 problemas automáticos en 6 páginas
-      (`docs/validaciones/taw/`). Falta pegar la captura en el informe
+      (`docs/validaciones/taw/`). La captura está en el informe (punto 14)
 - [x] Mirarlo en un celular de verdad y revisar que la consola del navegador esté limpia
 - [x] Completar los checklists de usabilidad, accesibilidad y rapidez en el informe (punto 14)
 - [x] Ir tildando lo que corresponda en `docs/checklists/` (pasó de 45 a 55 de 101)
@@ -312,10 +312,10 @@ composer install --no-dev --optimize-autoloader
       presupuesto usa fuentes con fecha y el ROI marca sus supuestos como supuestos
 - [x] Sacar las marcas pendientes del informe y sumar las correcciones de la entrega
       (versión 2.1, 04/12/2026)
-- [ ] Pegar en el punto 14 del informe las capturas del W3C (HTML y CSS) y de TAW
+- [x] Pegar en el punto 14 del informe las capturas del W3C (HTML y CSS) y de TAW
 - [ ] Pasar el Link Checker del W3C sobre la URL pública
 - [x] Repasar la checklist completa de la cátedra en `docs/checklists/`: quedan sin tildar
       solo los ítems que dependen del grupo (commits por integrante, prueba con alguien de
-      afuera, entrega a tiempo, capturas pegadas, defensa individual)
+      afuera, entrega a tiempo, defensa individual)
 - [ ] Actualizar el servidor (`git pull`) para que tome la caché de archivos estáticos
 - [ ] Preparar la presentación oral
