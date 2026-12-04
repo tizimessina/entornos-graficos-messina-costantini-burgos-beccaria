@@ -205,6 +205,10 @@ Se recorrió el sitio entero con los tres roles (casos 8 a 16 de
       5 contraseñas incorrectas seguidas bloquean el ingreso 15 minutos. Restablecer la
       contraseña lo levanta. El login correcto registra `ultimoAccesoUsuario`, que tampoco
       se usaba
+- [x] Bloqueo por IP + email en la tabla `intentos_login` (issue #5): desde otra conexión
+      ya no se puede bloquear una cuenta ajena, y el bloqueo aparece igual para emails que
+      no existen. En una base ya cargada hay que correr
+      `scripts/migrations/2026_12_04_bloqueo_login_por_ip_y_email.sql`
 - [ ] Actualizar el informe: sección 11 (columna nueva y uso de las de bloqueo) y los
       requerimientos funcionales del punto 4.b (newsletter)
 

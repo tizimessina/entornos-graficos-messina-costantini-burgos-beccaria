@@ -11,6 +11,7 @@ use App\Core\Session;
 use App\Core\Validator;
 use App\Core\Vista;
 use App\Models\Aerolinea;
+use App\Models\IntentoLogin;
 use App\Models\Usuario;
 
 class AuthController
@@ -182,7 +183,7 @@ class AuthController
         $email = trim((string) ($_POST['email'] ?? ''));
         $clave = (string) ($_POST['clave'] ?? '');
 
-        $resultado = Auth::intentar($email, $clave);
+        $resultado = Auth::intentar($email, $clave, (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
 
         if ($resultado === Auth::OK) {
             header('Location: /mi-cuenta');
@@ -201,9 +202,9 @@ class AuthController
             'pendiente_email' => 'Todavía no validaste tu cuenta. Entrá al enlace que te enviamos por correo.',
             'pendiente_autorizacion' => 'Tu cuenta está esperando la autorización de la administración.',
             'suspendido' => 'Tu cuenta está suspendida. Escribinos desde el formulario de contacto.',
-            Auth::BLOQUEADO => 'Por seguridad bloqueamos el ingreso a esta cuenta durante ' . Auth::MINUTOS_BLOQUEO
-                . ' minutos, después de ' . Auth::MAX_INTENTOS . ' contraseñas incorrectas seguidas. '
-                . 'Probá más tarde o restablecé la contraseña, que también levanta el bloqueo.',
+            Auth::BLOQUEADO => 'Por seguridad pausamos el ingreso con ese email desde tu conexión durante '
+                . Auth::MINUTOS_BLOQUEO . ' minutos, después de ' . Auth::MAX_INTENTOS . ' intentos fallidos seguidos. '
+                . 'Probá más tarde o restablecé la contraseña, que también levanta la pausa.',
             default => 'El email o la contraseña no son correctos.',
         };
     }
@@ -339,6 +340,7 @@ class AuthController
         }
 
         Usuario::actualizarClave((int) $usuario['codusuario'], password_hash($datos['clave'], PASSWORD_BCRYPT));
+        IntentoLogin::olvidarEmail($usuario['emailUsuario']);
 
         Session::flash('exito', 'Listo, cambiamos tu contraseña. Ya podés iniciar sesión.');
         header('Location: /login');

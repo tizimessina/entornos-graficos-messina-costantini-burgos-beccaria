@@ -139,8 +139,6 @@ erDiagram
         datetime fechaValidacionEmail
         char(64) tokenRecuperacion UK
         datetime tokenRecuperacionExpira
-        tinyint intentosFallidos
-        datetime bloqueadoHasta
         datetime fechaAltaUsuario
         datetime ultimoAccesoUsuario
     }
@@ -214,6 +212,13 @@ erDiagram
         tinyint leidoContacto
         varchar(45) ipContacto
     }
+    intentos_login {
+        varchar(45) ipIntento PK
+        varchar(100) emailIntento PK
+        tinyint cantidadIntentos
+        datetime bloqueadoHasta
+        datetime ultimoIntento
+    }
 ```
 
 Imagen: [`png/modelo-fisico.png`](png/modelo-fisico.png)
@@ -221,6 +226,9 @@ Imagen: [`png/modelo-fisico.png`](png/modelo-fisico.png)
 ## Además de las tablas
 
 - **Vistas** `v_ocupacion_vuelos` y `v_ventas_mensuales`: alimentan los reportes del CEO y del administrador.
+- **Tabla `intentos_login`**: cuenta los intentos fallidos de login por par IP + email, sin FK
+  a `usuarios`, para que desde otra conexión no se pueda bloquear una cuenta ajena y para que
+  el bloqueo no revele qué emails están registrados.
 - **Trigger** `trg_reservas_cancelacion`: al cancelar una reserva devuelve los asientos al vuelo.
 - **Restricciones CHECK**: precio positivo, asientos disponibles nunca mayores a la capacidad,
   origen distinto del destino, descuento entre 0 y 100, vigencia de promociones y novedades
