@@ -31,12 +31,13 @@
 
                 <div class="col-6 col-md-4 col-xl-2">
                     <label class="form-label" for="fecha">Salida desde</label>
-                    <input class="form-control" type="date" id="fecha" name="fecha">
+                    <input class="form-control" type="date" id="fecha" name="fecha" min="<?= date('Y-m-d') ?>">
                 </div>
 
                 <div class="col-6 col-md-4 col-xl-2">
                     <label class="form-label" for="fechaHasta">Salida hasta</label>
-                    <input class="form-control" type="date" id="fechaHasta" name="fechaHasta" data-fecha-desde="fecha">
+                    <input class="form-control" type="date" id="fechaHasta" name="fechaHasta" data-fecha-desde="fecha"
+                           min="<?= date('Y-m-d') ?>">
                 </div>
 
                 <div class="col-12 col-md-4 col-xl-2">

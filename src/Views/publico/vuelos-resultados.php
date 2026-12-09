@@ -11,6 +11,17 @@
  * @var array $aerolineas
  */
 
+/*
+ * En el buscador no se eligen fechas pasadas: el mínimo es hoy. Si la URL
+ * trae una fecha anterior (un enlace viejo), el mínimo baja hasta esa fecha
+ * para que el formulario se pueda volver a enviar sin quedar trabado.
+ */
+$minimoFecha = static function (string $campo) use ($filtros): string {
+    $hoy = date('Y-m-d');
+
+    return $filtros[$campo] !== '' && $filtros[$campo] < $hoy ? $filtros[$campo] : $hoy;
+};
+
 /** Resumen de la búsqueda, para encabezar los resultados. */
 $resumen = [];
 
@@ -74,13 +85,14 @@ if ($filtros['pasajeros'] > 1) {
 
             <div>
                 <label class="form-label" for="fecha">Salida desde</label>
-                <input class="form-control" type="date" id="fecha" name="fecha"
+                <input class="form-control" type="date" id="fecha" name="fecha" min="<?= $minimoFecha('fecha') ?>"
                        value="<?= htmlspecialchars($filtros['fecha'], ENT_QUOTES, 'UTF-8') ?>">
             </div>
 
             <div>
                 <label class="form-label" for="fechaHasta">Salida hasta</label>
                 <input class="form-control" type="date" id="fechaHasta" name="fechaHasta" data-fecha-desde="fecha"
+                       min="<?= $minimoFecha('fechaHasta') ?>"
                        value="<?= htmlspecialchars($filtros['fechaHasta'], ENT_QUOTES, 'UTF-8') ?>">
             </div>
 
