@@ -14,6 +14,16 @@ $accion = $esEdicion ? '/panel/vuelos/' . (int) $vuelo['codVuelo'] . '/editar' :
 $valor = static function (string $campo, string $porDefecto = '') use ($datos, $vuelo) {
     return (string) ($datos[$campo] ?? $vuelo[$campo] ?? $porDefecto);
 };
+
+/*
+ * No se puede elegir una salida pasada. Al editar un vuelo que ya salió, el
+ * mínimo es su fecha original, para que se pueda guardar sin cambiarla (el
+ * servidor solo rechaza la salida pasada si se la modifica).
+ */
+$minimoSalida = date('Y-m-d');
+if ($esEdicion && (string) $vuelo['fechaSalidaVuelo'] < $minimoSalida) {
+    $minimoSalida = (string) $vuelo['fechaSalidaVuelo'];
+}
 ?>
 <h1><?= $esEdicion ? 'Editar vuelo' : 'Cargar un vuelo' ?></h1>
 
@@ -65,6 +75,7 @@ $valor = static function (string $campo, string $porDefecto = '') use ($datos, $
     <div>
         <label class="form-label" for="fechaSalidaVuelo">Fecha de salida</label>
         <input class="form-control" type="date" id="fechaSalidaVuelo" name="fechaSalidaVuelo" required
+               min="<?= htmlspecialchars($minimoSalida, ENT_QUOTES, 'UTF-8') ?>"
                value="<?= htmlspecialchars($valor('fechaSalidaVuelo'), ENT_QUOTES, 'UTF-8') ?>"
                <?= isset($errores['fechaSalidaVuelo']) ? 'aria-invalid="true" aria-describedby="error-fecha"' : '' ?>>
         <?php if (isset($errores['fechaSalidaVuelo'])): ?>

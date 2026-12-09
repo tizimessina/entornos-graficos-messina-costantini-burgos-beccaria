@@ -100,6 +100,9 @@
         if (v.rangeUnderflow) {
             return 'El valor mínimo es ' + campo.min + '.';
         }
+        if (v.rangeOverflow && campo.type === 'date') {
+            return 'La fecha no puede ser posterior al ' + campo.max.split('-').reverse().join('/') + '.';
+        }
         if (v.rangeOverflow) {
             return 'El valor máximo es ' + campo.max + '.';
         }
@@ -266,11 +269,15 @@
     });
 
     /*
-     * Fechas "hasta": no se puede elegir una anterior a la fecha "desde". El
-     * campo trae data-fecha-desde con el id del campo "desde"; acá se le
-     * pone el atributo min, y el calendario del navegador ya no deja elegir
-     * los días anteriores. Si igual queda una fecha menor, el formulario no
-     * se envía (rangeUnderflow) y el servidor también lo controla.
+     * Pares de fechas desde/hasta: el "hasta" no puede quedar antes del
+     * "desde" y el "desde" no puede quedar después del "hasta", sin importar
+     * en qué orden se carguen. El campo "hasta" trae data-fecha-desde con el
+     * id del campo "desde"; acá se le pone min al "hasta" y max al "desde", y
+     * el calendario del navegador ya no deja elegir los días fuera de rango.
+     * Si un campo ya trae min o max desde el servidor (por ejemplo, "hoy" en
+     * el buscador), se respeta: se usa el más restrictivo de los dos. Si igual
+     * queda una fecha fuera de rango, el formulario no se envía
+     * (rangeUnderflow / rangeOverflow) y el servidor también lo controla.
      */
     document.querySelectorAll('input[data-fecha-desde]').forEach(function (hasta) {
         var desde = document.getElementById(hasta.dataset.fechaDesde);
@@ -279,17 +286,35 @@
             return;
         }
 
-        function actualizarMinimo() {
-            if (desde.value) {
-                hasta.min = desde.value;
+        // Límites que vinieron en el HTML. Las fechas aaaa-mm-dd se comparan como texto.
+        var minimoBase = hasta.getAttribute('min') || '';
+        var maximoBase = desde.getAttribute('max') || '';
+
+        function ponerLimite(campo, atributo, valor) {
+            if (valor) {
+                campo.setAttribute(atributo, valor);
             } else {
-                hasta.removeAttribute('min');
+                campo.removeAttribute(atributo);
             }
         }
 
-        actualizarMinimo();
-        desde.addEventListener('input', actualizarMinimo);
-        desde.addEventListener('change', actualizarMinimo);
+        function actualizarLimites() {
+            var minimo = desde.value > minimoBase ? desde.value : minimoBase;
+            var maximo = maximoBase;
+
+            if (hasta.value && (!maximo || hasta.value < maximo)) {
+                maximo = hasta.value;
+            }
+
+            ponerLimite(hasta, 'min', minimo);
+            ponerLimite(desde, 'max', maximo);
+        }
+
+        actualizarLimites();
+        [desde, hasta].forEach(function (campo) {
+            campo.addEventListener('input', actualizarLimites);
+            campo.addEventListener('change', actualizarLimites);
+        });
     });
 
     /*
