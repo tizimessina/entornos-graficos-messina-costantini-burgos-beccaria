@@ -1,35 +1,50 @@
 # AeroEB
 
-Trabajo Práctico Integrador de la materia Entornos Gráficos (UTN FRRo, 2026).
+Sitio web donde varias aerolíneas publican sus vuelos y los pasajeros pueden buscarlos,
+compararlos y reservarlos desde un solo lugar. Cada aerolínea administra su propia oferta
+(vuelos y promociones), y la administración de la plataforma aprueba las promociones antes
+de que se publiquen.
 
-AeroEB es un sitio donde varias aerolíneas publican sus vuelos y los pasajeros
-pueden buscarlos, compararlos y reservarlos desde un solo lugar. La idea es que cada
-aerolínea administre su propia oferta (vuelos, promociones) y que la administración de
-la plataforma modere ese contenido antes de que se publique.
+**Sitio en línea: <https://aeroeb.alwaysdata.net>**
 
-URL de producción: **<https://aeroeb.alwaysdata.net>** (hosting gratuito de alwaysdata)
+PHP sin frameworks con un MVC propio, MySQL/MariaDB, Bootstrap 5 y tres roles: pasajero,
+aerolínea y administración.
+
+![Portada de AeroEB, con el buscador de vuelos por origen, destino, fechas y pasajeros](docs/capturas/readme/portada.png)
+
+Es un proyecto académico: el Trabajo Práctico Integrador de Entornos Gráficos (UTN FRRo,
+2026). Las aerolíneas y los vuelos son ficticios y el pago es simulado, así que no hay que
+cargar datos de tarjetas reales.
+
+**Para probarlo:** en el [sitio en línea](https://aeroeb.alwaysdata.net) se pueden buscar
+vuelos sin tener cuenta, y para reservar hay que registrarse con un correo. Los paneles de
+aerolínea y de administración se pueden recorrer [levantándolo en local](#cómo-correrlo-en-local).
+
+## Capturas
+
+Son del sitio corriendo en local con los datos de prueba.
+
+| Detalle del vuelo | Reserva con la promoción aplicada |
+| --- | --- |
+| ![Detalle de un vuelo de Rosario a Bariloche, con precio, asientos disponibles y promoción vigente](docs/capturas/readme/detalle-vuelo.png) | ![Paso 2 de la reserva: cantidad de asientos, promoción elegida y total estimado](docs/capturas/readme/reservar.png) |
+
+| Panel de la aerolínea | Panel de administración |
+| --- | --- |
+| ![Panel de la aerolínea con ocupación promedio, ventas del mes y próximos vuelos](docs/capturas/readme/panel-aerolinea.png) | ![Panel de administración con los pendientes de atender y el estado de la plataforma](docs/capturas/readme/panel-administracion.png) |
 
 ## Índice
 
-- [Integrantes](#integrantes)
 - [Stack](#stack)
 - [Roles y funcionalidades](#roles-y-funcionalidades)
+- [Decisiones técnicas](#decisiones-técnicas)
+- [Cómo correrlo en local](#cómo-correrlo-en-local)
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Base de datos](#base-de-datos)
-- [Usuarios de prueba](#usuarios-de-prueba)
 - [Accesibilidad y estándares](#accesibilidad-y-estándares)
 - [Uso de herramientas de IA](#uso-de-herramientas-de-ia)
 - [Documentación del proyecto](#documentación-del-proyecto)
+- [Integrantes](#integrantes)
 - [Licencia](#licencia)
-
-## Integrantes
-
-| Apellido y nombre    | Legajo | E-mail                      |
-| -------------------- | ------ | --------------------------- |
-| Messina, Tiziano     | 52911  | tizilmessina@gmail.com      |
-| Costantini, Jeremías | 53112  | jerecostantini123@gmail.com |
-| Burgos, Mateo        | 52978  | mateoburgosrc22@gmail.com   |
-| Beccaria, Eugenia    | 53275  | beccariaeugee@gmail.com     |
 
 ## Stack
 
@@ -56,15 +71,81 @@ historial de sus reservas y de sus compras.
 
 **CEO de aerolínea**
 Su cuenta queda pendiente hasta que el administrador la autoriza. Después puede cargar
-y editar los vuelos de su aerolínea, crear promociones (quedan pendientes de aprobación, y puede haber una sola vigente por
-aerolínea, como pide el enunciado)
-y ver reportes de ocupación y ventas, pero solo de su propia aerolínea.
+y editar los vuelos de su aerolínea, crear promociones (quedan pendientes de aprobación, y
+puede haber una sola vigente por aerolínea, como pide el enunciado) y ver reportes de ocupación y ventas, pero solo de su propia aerolínea.
 
 **Administrador**
 Da de alta, edita y da de baja aerolíneas y novedades, autoriza las cuentas de CEO y puede
 suspender o reactivar cualquier cuenta, aprueba o deniega las promociones que proponen las
 aerolíneas (si las deniega tiene que dejar el motivo), lee los mensajes del formulario de
 contacto y tiene reportes globales de ventas, vuelos y usuarios.
+
+## Decisiones técnicas
+
+**Dos personas no pueden quedarse con el mismo asiento.** La reserva se crea dentro de una
+transacción que bloquea la fila del vuelo con `SELECT ... FOR UPDATE`. Si dos pasajeros
+piden el último asiento a la vez, el segundo espera a que termine el primero y recién ahí
+lee cuántos quedan. El tope de usos de una promoción se controla igual.
+([`Reserva.php`](src/Models/Reserva.php))
+
+**La reserva guarda el precio y el descuento, aunque ya estén en otras tablas.** Es una
+desnormalización a propósito: congela las condiciones del momento de la compra, así un
+cambio posterior de precio o de promoción no altera el historial ni los reportes.
+([`schema.sql`](scripts/schema.sql))
+
+**El login se bloquea por IP y correo, no por cuenta.** Si se bloqueara la cuenta,
+cualquiera podría dejar afuera a otra persona equivocando su contraseña a propósito. Los
+intentos se cuentan también para correos que no existen, así el bloqueo no revela cuáles
+están registrados. ([`IntentoLogin.php`](src/Models/IntentoLogin.php))
+
+**Las reservas sin pagar vencen sin cron.** Antes de atender cada pedido se cancelan las
+que pasaron las 24 horas, y un trigger devuelve los asientos al vuelo. Así los asientos que
+muestra el sitio son siempre los reales, sin una tarea programada en el hosting.
+([`index.php`](public/index.php))
+
+## Cómo correrlo en local
+
+Hace falta PHP 8.1 o superior (con `pdo_mysql`, `mbstring`, `openssl` y `fileinfo`),
+Composer y MySQL 8.0.16 o MariaDB 10.2 en adelante. XAMPP ya trae PHP y MariaDB.
+
+**1. Clonar e instalar las dependencias**
+
+```bash
+git clone https://github.com/tizimessina/entornos-graficos-messina-costantini-burgos-beccaria.git aeroeb
+cd aeroeb
+composer install
+```
+
+**2. Crear la base, primero el esquema y después los datos de prueba**
+
+```bash
+mysql -u root -p < scripts/schema.sql
+mysql -u root -p < scripts/seed.sql
+```
+
+`schema.sql` borra la base `aeroeb` si ya existe y la crea de nuevo. En Windows, estos dos
+comandos se corren desde CMD o Git Bash, porque PowerShell no acepta `<`.
+
+**3. Configurar la conexión**
+
+```bash
+cp config/config.example.php config/config.php
+```
+
+En `config/config.php` se completan el usuario y la contraseña de la base (`db.user` y
+`db.pass`). Ese archivo está en `.gitignore` y no se sube.
+
+**4. Levantar el sitio**
+
+```bash
+php -S localhost:8000 -t public
+```
+
+Queda en <http://localhost:8000>. Para entrar con cada rol, el seed crea una cuenta de
+pasajero, una de aerolínea y una de administración: los datos están en los comentarios de
+[`scripts/seed.sql`](scripts/seed.sql). Son solo para uso local. Para que además salgan los
+correos (validación de cuenta, comprobantes) hay que completar los datos SMTP en `mail`; sin
+eso, una cuenta nueva no se puede validar.
 
 ## Estructura del repositorio
 
@@ -76,7 +157,7 @@ entornos-graficos-messina-costantini-burgos-beccaria/
 │   └── ISSUE_TEMPLATE/
 ├── config/                     # configuración (config.php nunca se sube, va en .gitignore)
 ├── docs/
-│   ├── informe/                 # informe final (.docx y .pdf) y enlace al Google Docs
+│   ├── informe/                 # informe final (.docx y .pdf)
 │   ├── diagramas/                # mapa del sitio, modelo de datos, diagramas de flujo
 │   ├── bocetos/                  # wireframes, bocetos, prototipo, maqueta
 │   ├── checklists/                # checklist de entrega de la cátedra
@@ -100,16 +181,6 @@ entornos-graficos-messina-costantini-burgos-beccaria/
 └── README.md
 ```
 
-El sitio está completo y publicado en <https://aeroeb.alwaysdata.net>, con base de
-datos MariaDB y correo propios del hosting: sitio público, cuentas, motor de reservas,
-panel de la aerolínea y panel de administración. Las validaciones (W3C, TAW y
-Lighthouse) están pasadas y el informe final está en `docs/informe/`. Después de la corrección se
-sumaron los cambios que pidió la cátedra (promociones en un desplegable, modificar
-reservas, formato de la tarjeta, ojito en contraseñas y código de seguridad, límite de
-las fechas "hasta" y aviso de contraseñas distintas). El avance se sigue en
-[`docs/tareas.md`](docs/tareas.md) y lo que pide la cátedra, en
-[`docs/checklists/README.md`](docs/checklists/README.md).
-
 No se usa framework: el MVC es propio y chico. El `index.php` recibe todo, el `Router`
 lo manda al controlador, el controlador habla con el modelo y arma la vista, y el
 `base.php` la envuelve en el layout. El autoload es el de Composer (PSR-4, `App\` →
@@ -117,27 +188,19 @@ lo manda al controlador, el controlador habla con el modelo y arma la vista, y e
 
 ## Base de datos
 
-Siete tablas: `aerolineas`, `usuarios`, `vuelos`, `promociones`, `novedades`,
+Siete tablas del negocio: `aerolineas`, `usuarios`, `vuelos`, `promociones`, `novedades`,
 `reservas` y `contacto`. `reservas` conecta usuarios con vuelos y guarda además el
-precio, el descuento aplicado y el estado de la reserva.
+precio, el descuento aplicado y el estado de la reserva. Aparte, `intentos_login` cuenta
+los intentos fallidos para bloquear el ingreso por IP y correo.
 
-El modelo completo (diagrama entidad-relación, relaciones y las decisiones sobre cada
-FK) está en el informe. El DDL está en `scripts/schema.sql` y los datos de prueba en
-`scripts/seed.sql`: se cargan en ese orden, primero el esquema y después el seed.
+El modelo completo, con los diagramas lógico y físico, está en
+[`docs/diagramas/modelo-datos.md`](docs/diagramas/modelo-datos.md). El DDL está en
+`scripts/schema.sql` y los datos de prueba en `scripts/seed.sql`: se cargan en ese orden,
+primero el esquema y después el seed.
 
-## Usuarios de prueba
-
-Los carga `scripts/seed.sql`. Son solo para desarrollo y corrección: hay que borrarlos
-antes de cualquier uso real del sitio.
-
-| Rol              | E-mail                 | Contraseña    |
-| ---------------- | ---------------------- | ------------- |
-| Administrador    | admin@aeroeb.com.ar    | Admin2026!    |
-| CEO de aerolínea | ceo@aerolinea-demo.com | Ceo2026!      |
-| Pasajero         | pasajero@demo.com      | Pasajero2026! |
-
-El seed también deja cargadas dos aerolíneas, cuatro vuelos, dos novedades y la
-promoción aprobada VERANO26 (15 % en Aerolínea Demo), así el sitio no se abre vacío.
+El seed carga dos aerolíneas, cuatro vuelos, dos novedades, una promoción aprobada y una
+cuenta por rol. Es solo para desarrollo local: esas cuentas no tienen que existir, ni
+conservar su contraseña, en un sitio publicado.
 
 ## Accesibilidad y estándares
 
@@ -175,11 +238,22 @@ haya escrito. El detalle de qué se usó, para qué y qué se verificó está en
 
 ## Documentación del proyecto
 
-- Informe final (.docx, .pdf y Google Docs): [`docs/informe/`](docs/informe/)
-- Diagramas y mapa del sitio: [`docs/diagramas/`](docs/diagramas/)
+- Informe final (.docx y .pdf): [`docs/informe/`](docs/informe/)
+- Diagramas, mapa del sitio y modelo de datos: [`docs/diagramas/`](docs/diagramas/)
 - Bocetos de diseño: [`docs/bocetos/`](docs/bocetos/)
 - Checklist de entrega de la cátedra: [`docs/checklists/`](docs/checklists/)
+- Validaciones de HTML, CSS y accesibilidad: [`docs/validaciones/`](docs/validaciones/)
+- Casos de prueba manuales: [`tests/manual/casos-de-prueba.md`](tests/manual/casos-de-prueba.md)
 - Lista de tareas del proyecto: [`docs/tareas.md`](docs/tareas.md)
+
+## Integrantes
+
+Grupo 9 de Entornos Gráficos:
+
+- Eugenia Beccaria
+- Mateo Burgos
+- Jeremías Costantini
+- Tiziano Messina
 
 ## Licencia
 

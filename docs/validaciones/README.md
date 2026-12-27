@@ -26,9 +26,8 @@ pantalla para el informe se sacan de las páginas de cada servicio.
   estado particular**, en todas sus variantes: el circuito completo de reserva y pago
   (incluido el pago con errores), mis reservas con y sin filtro, mis compras, los paneles
   del CEO y del administrador con todos sus formularios, los formularios con errores, el
-  bloqueo por intentos fallidos y las páginas de error 400 y 403. Como en producción no se
-  inicia sesión con las cuentas de prueba, se renderizaron en local con el mismo código y
-  se validó el HTML resultante.
+  bloqueo por intentos fallidos y las páginas de error 400 y 403. Se renderizaron en local
+  con el mismo código y se validó el HTML resultante.
 
 **Revalidación del 04/12/2026 (correcciones pedidas en la entrega).** Después de los
 cambios (desplegable de promociones, modificar reserva, formato de la tarjeta, ojito en
@@ -125,7 +124,7 @@ Se recorrieron los 34 enlaces internos de las páginas públicas en producción:
 responden. Las páginas privadas redirigen al inicio de sesión, como corresponde. El
 [Link Checker del W3C](https://validator.w3.org/checklink) se pasó desde el navegador (tiene
 una verificación anti-robots) sobre la portada publicada el 04/12/2026: ningún enlace roto y
-11 anclas válidas. El único aviso es `mailto:contacto@aeroeb.com.ar`, porque la herramienta no
+11 anclas válidas. El único aviso es el enlace `mailto:` del pie, porque la herramienta no
 verifica ese tipo de enlace.
 
 ## Consola del navegador

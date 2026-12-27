@@ -28,14 +28,14 @@ enteras en cero, y está bien que así sea.
     (las páginas privadas redirigen al login, como corresponde).*
 - [x] Los archivos estáticos (imágenes, CSS, JS) cargan bien en producción, no solo en local.
 - [x] El entorno de producción usa la base de datos de producción, no la de tu máquina.
-  - *Base `aeroeb_db` en el MariaDB del hosting, cargada con `schema.sql` y `seed.sql`. Además,
-    `config/`, `src/`, `vendor/`, `scripts/` y `.git` no son accesibles desde el navegador:
-    la raíz del sitio es `public/`.*
+  - *Base propia en el MariaDB del hosting. Además, `config/`, `src/`, `vendor/`,
+    `scripts/` y `.git` no son accesibles desde el navegador: la raíz del sitio es `public/`.*
 
 ## 2. Repositorio
 
 - [x] El repositorio es público y la URL está incluida en la entrega.
 - [x] Tiene un `README.md` con: qué hace el sistema, URL de producción, tecnologías usadas, integrantes del grupo y usuarios de prueba.
+  - *Se cumplió en la entrega. Hoy el README tiene todo menos los usuarios de prueba (ver el punto 3).*
 - [ ] Historial de commits real y distribuido entre los integrantes (no un único commit "final").
   - *Hay historial real y progresivo, pero hoy casi todos los commits salen de una sola
     cuenta. Cada integrante tiene que subir su parte con su propio usuario.*
@@ -48,9 +48,10 @@ enteras en cero, y está bien que así sea.
 ## 3. Se puede testear sin instrucciones
 
 - [x] Existe al menos un usuario de prueba con su contraseña documentado en el README y en el informe.
-  - *En el README y en el informe, punto 13 (Puesta en funcionamiento).*
+  - *Se cumplió en la entrega. Después de la corrección los usuarios de prueba se sacaron del
+    README, porque el repositorio es público, así que hoy el ítem ya no se cumple como está escrito.*
 - [x] Si hay roles (admin, usuario, etc.), hay un usuario de prueba por cada rol lo cual debe contar en el informe en la sección de Puesta en Funcionamiento.
-  - *Administrador, CEO y pasajero, en el punto 13 del informe ([`docs/informe/AeroEB-Informe-Final.pdf`](../informe/AeroEB-Informe-Final.pdf)).*
+  - *Administrador, CEO y pasajero.*
 - [x] Hay datos de prueba cargados: el sistema no debe abrirse vacío.
   - *El seed carga 2 aerolíneas, 4 vuelos y 2 novedades.*
 - [x] El registro de un usuario nuevo funciona de punta a punta.
@@ -73,11 +74,10 @@ enteras en cero, y está bien que así sea.
   - *Probado con Gmail y con Outlook.*
 - [x] El contenido del email está en español y sin textos de plantilla sin reemplazar, como variables sin reemplazar o "Lorem ipsum".
 - [x] El remitente es identificable (no "no-reply@algo-raro").
-  - *"AeroEB" &lt;aeroeb@alwaysdata.net&gt;.*
+  - *El remitente se muestra como "AeroEB".*
 
-> El correo sale por el SMTP del hosting (`smtp-aeroeb.alwaysdata.net`). Los avisos para la
-> administración (mensajes nuevos de contacto) van a la casilla de `mail.admin_email` del
-> `config.php`.
+> El correo sale por el SMTP del hosting. Los avisos para la administración (mensajes nuevos
+> de contacto) van a la casilla que se configura en `config.php`, que no se versiona.
 
 ## 5. Navegación y usabilidad
 
@@ -187,7 +187,7 @@ enteras en cero, y está bien que así sea.
 ## 11. Formato General
 
 - [x] Posee carátula con datos de identificación del equipo como del trabajo
-  - *Nombre del sitio, integrantes con legajo y correo, URL del sitio y del repositorio.*
+  - *Nombre del sitio, integrantes, URL del sitio y del repositorio.*
 - [x] Posee Indice completo navegable
   - *Tabla de contenido de Word con enlaces, y marcadores en el PDF.*
 
