@@ -1,9 +1,8 @@
 # Tareas del proyecto
 
-Lista de lo que falta hacer, en el orden en que conviene hacerlo (cada bloque depende
-del anterior). No está asignada a nadie en particular — se reparten como prefieran,
-pero respetando el orden entre bloques. La idea es ir tildando y haciendo commit/push
-seguido, no dejar todo para el final.
+Registro de cómo se construyó el proyecto, en el orden en que se hizo (cada bloque depende
+del anterior). Se conserva como historial del trabajo: el proyecto ya está terminado y
+publicado.
 
 ## 0. Antes de escribir código
 
@@ -20,8 +19,7 @@ seguido, no dejar todo para el final.
 - [x] Escribir `scripts/seed.sql` con datos de prueba y los 3 usuarios de prueba
       (admin, CEO, pasajero)
 - [x] Probar que ambos scripts corren sin error en MySQL/MariaDB
-- [x] Reemplazar los hashes de contraseña placeholder de `seed.sql` por los reales
-      (el comando para generarlos está en el propio archivo)
+- [x] Reemplazar los hashes de contraseña placeholder de `seed.sql` por hashes válidos
 - [x] Revisar el informe, sección 11.4: la política de la FK `usuarios.codAerolinea`
       quedó en `RESTRICT` en vez de `SET NULL` (MySQL/MariaDB no permite un CHECK
       sobre una columna con `SET NULL`/`CASCADE` en cascada). Hay que actualizar esa
@@ -156,7 +154,6 @@ Se hizo después del punto 8, a partir de los wireframes del informe.
 
 - [x] El sitio pasa a llamarse **AeroEB**. Se renombró en todo el repo: código, scripts,
       documentación, el nombre de la base de datos y el correo del administrador
-      (`admin@aeroeb.com.ar`)
 - [x] Sistema de diseño propio en `public/assets/css/estilos.css`, construido sobre las
       variables `--bs-*` de Bootstrap: paleta rosa y tinta medida para contraste AA,
       escala de espaciado de 4 px, sombras suaves de dos capas, radios y transiciones
@@ -297,8 +294,8 @@ para el punto 14 del informe. Lo que no se cumplía y se corrigió:
 - [x] Configurar la base de datos y el envío de correo en producción (SMTP del hosting)
 - [x] Probar de punta a punta ya en producción: registro, correo y reserva completa
 - [x] Actualizar la URL de producción en el `README.md`
-- [x] El aviso del formulario de contacto iba a `admin@aeroeb.com.ar`, un dominio que no es
-      del grupo: ahora va a la casilla de `mail.admin_email` del `config.php`
+- [x] El aviso del formulario de contacto iba a una dirección de un dominio que no es del
+      grupo: ahora va a la casilla de `mail.admin_email` del `config.php`
 - [x] Probar en producción: recuperar contraseña, CEO, admin, y desde el celular con datos móviles
 - [x] Commit y push
 
@@ -322,4 +319,4 @@ composer install --no-dev --optimize-autoloader
       solo los ítems que dependen del grupo (commits por integrante, prueba con alguien de
       afuera, entrega a tiempo, defensa individual)
 - [x] Actualizar el servidor (`git pull`) para que tome la caché de archivos estáticos
-- [ ] Preparar la presentación oral
+- [x] Preparar la presentación oral
